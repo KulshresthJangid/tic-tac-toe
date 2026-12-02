@@ -8,7 +8,7 @@ import { SITE, type Work } from '../data/site'
 export function useVariantMeta(path: string) {
   usePageMeta(
     'Kulshresth Jangid | Software Engineer · Backend & Systems',
-    'Kulshresth Jangid is a software engineer in Jaipur building and running backend systems: microservices, event-driven pipelines, auth and self-hosted infrastructure.',
+    'Kulshresth Jangid, software engineer in Jaipur. Backend systems, microservices, auth and a self-hosted homelab. Case studies and notes.',
     {
       canonical: 'https://buildwithkulshresth.com/',
       jsonLd: {
