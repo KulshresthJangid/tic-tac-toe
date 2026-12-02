@@ -1,0 +1,152 @@
+// One content file for all five designs. Change a fact here and it changes everywhere.
+// Rules (from the design briefs): not a freelancer site, no invented numbers, own work only.
+import { projects } from './projects'
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../lib/contact'
+
+export const SITE = {
+  name: 'Kulshresth Jangid',
+  first: 'Kulshresth',
+  role: 'Software Engineer',
+  employer: 'Equinix',
+  location: 'Jaipur, India',
+  positioning: 'Software engineer building and running backend systems: microservices, event-driven pipelines and auth.',
+  tagline: 'Code. Systems. Products. Experiments.',
+  years: '5+',
+  links: {
+    github: GITHUB_URL,
+    linkedin: LINKEDIN_URL,
+    x: 'https://x.com/nerdy_ge3k',
+    email: `mailto:${EMAIL}`,
+  },
+  // Instagram handle not found publicly. Add it here when you want it shown.
+  instagram: undefined as string | undefined,
+}
+
+export type Cat = 'BACKEND' | 'PLATFORM' | 'AUTH' | 'TOOLS'
+
+export interface Work {
+  id: string
+  name: string
+  /** Short mono descriptor, shown on the right of a row. */
+  tag: string
+  cat: Cat
+  status: string
+  summary: string
+  stack: string[]
+  problem: string
+  built: string
+  runs: string
+  result: string
+  href: string
+  live?: string
+  github?: string
+}
+
+const byId = (id: string) => projects.find((p) => p.id === id)!
+
+function fromProject(id: string, name: string, tag: string, cat: Cat, extra: Pick<Work, 'problem' | 'built' | 'runs' | 'result'>): Work {
+  const p = byId(id)
+  return {
+    id,
+    name,
+    tag,
+    cat,
+    status: p.status === 'LIVE' ? 'LIVE' : p.status === 'INTERNAL' ? 'PRODUCTION (EMPLOYER)' : p.status,
+    summary: p.shortDescription,
+    stack: p.techStack.slice(0, 8),
+    href: `/projects/${p.id}`,
+    live: p.liveUrl?.startsWith('http') ? p.liveUrl : undefined,
+    github: p.githubUrl,
+    ...extra,
+  }
+}
+
+export const works: Work[] = [
+  fromProject('social-saas', 'Kaizex', 'MULTI-TENANT / QUEUES / AI', 'PLATFORM', {
+    problem: 'Marketing teams stitch together content tools and chat tools that do not share context.',
+    built: 'A multi-tenant platform: knowledge-based chatbots, a visual automation builder, WhatsApp Business and a widget behind one inbox. Built solo.',
+    runs: 'Independent Spring Boot workers over RabbitMQ, Redis scheduling, Elasticsearch search. [METRIC: uptime %]',
+    result: '[RESULT: add verified outcome]',
+  }),
+  fromProject('sso-platform', 'Vault SSO', 'OAUTH2 / JWT / RBAC', 'AUTH', {
+    problem: 'Several apps needed one sign-in with per-tenant roles, not a login table per app.',
+    built: 'An OAuth2 SSO layer that injects org, tenant and role claims into every JWT so downstream services authorise without a lookup.',
+    runs: 'Live in front of Kaizex. [METRIC: tokens issued / day]',
+    result: '[RESULT: add verified outcome]',
+  }),
+  fromProject('webhook-proxy', 'Webhook Proxy', 'RELAY / LOCAL DEV / SECURITY', 'TOOLS', {
+    problem: 'Testing Stripe and WhatsApp webhooks locally usually means exposing a tunnel you do not control.',
+    built: 'A self-hosted relay gateway that receives provider webhooks and forwards them to a local machine.',
+    runs: 'Self-hosted on my own server. [METRIC: events relayed]',
+    result: '[RESULT: add verified outcome]',
+  }),
+  fromProject('session-logger', 'Session Logger', 'REACT / EXPRESS / POSTGRES', 'TOOLS', {
+    problem: 'Tracking hours across a stopwatch, a notes app and a spreadsheet loses time.',
+    built: 'A self-hosted web app: one-click sessions, automatic totals, monthly CSV export.',
+    runs: 'Self-hosted. [METRIC: sessions logged]',
+    result: '[RESULT: add verified outcome]',
+  }),
+  fromProject('microservices-migration', 'Monolith to Services', 'STRANGLER FIG / KAFKA', 'BACKEND', {
+    problem: 'A single bad release or query could degrade unrelated domains in one monolith.',
+    built: 'Event storming, six bounded contexts, strangler-fig extraction behind feature flags, sagas for cross-service flows.',
+    runs: 'Kafka between services, Istio for mTLS. Employer system.',
+    result: 'MTTR down 28% (figure from my resume).',
+  }),
+  fromProject('api-performance', 'API Performance', 'MYSQL / REDIS / INDEXING', 'BACKEND', {
+    problem: 'Slow endpoints from N+1 queries, weak indexes and a cache that churned.',
+    built: 'Query profiling, composite indexes, domain-aligned cache invalidation, async work off the critical path.',
+    runs: 'Employer system.',
+    result: 'p99 database latency down 40%, cache hit rate 54% to 87% (figures from my resume).',
+  }),
+  fromProject('cicd-automation', 'Deploy Reliability', 'CANARY / ROLLBACK / CI', 'PLATFORM', {
+    problem: 'Releases failed in ways staging did not catch.',
+    built: 'A canary pipeline with automated rollback on error-budget burn rate, plus contract tests in CI.',
+    runs: 'Employer system.',
+    result: 'Deployment failure rate down 30% (figure from my resume).',
+  }),
+  fromProject('slo-observability', 'SLO Observability', 'PROMETHEUS / GRAFANA', 'PLATFORM', {
+    problem: 'Alerts fired on noise and missed slow burns.',
+    built: 'SLO definitions, multi-window burn-rate alerts, per-service error-budget dashboards, runbooks.',
+    runs: 'Employer system.',
+    result: '[RESULT: add verified outcome]',
+  }),
+  {
+    id: 'homelab',
+    name: 'Homelab',
+    tag: 'NGINX / DOCKER / JENKINS / LOCAL LLM',
+    cat: 'PLATFORM',
+    status: 'RUNNING',
+    summary: 'A private server I run myself: reverse proxy, containers, CI pipelines, a remote dev environment and local models.',
+    stack: ['Linux', 'Docker', 'Nginx', 'Jenkins', 'code-server', 'Ollama'],
+    problem: 'I did not want infrastructure to stop at cloud dashboards and documentation.',
+    built: 'Self-hosted services behind nginx, four Jenkins deploy pipelines, code-server for remote development, local LLMs for experiments.',
+    runs: 'Hardware, topology and endpoints are deliberately not published. [PHOTO: add real photos]',
+    result: '[RESULT: add verified outcome]',
+    href: '/about',
+  },
+]
+
+export const CATS: ('ALL' | Cat)[] = ['ALL', 'BACKEND', 'PLATFORM', 'AUTH', 'TOOLS']
+
+/** Numbers below come from Kulshresth's own published resume copy (see src/pages/About.tsx). Confirm before relying on them. */
+export const metrics = [
+  { value: 40, prefix: '-', suffix: '%', caption: 'p99 database latency', source: 'API performance work, CarDekho, 2022-2024' },
+  { value: 28, prefix: '-', suffix: '%', caption: 'mean time to recovery', source: 'Monolith to services, Rampwin, 2024-2025' },
+  { value: 87, prefix: '', suffix: '%', caption: 'cache hit rate (from 54%)', source: 'Redis invalidation redesign, CarDekho' },
+  { value: 30, prefix: '-', suffix: '%', caption: 'deployment failure rate', source: 'Canary pipeline, Equinix, 2025' },
+]
+
+export const timeline = [
+  { role: 'Senior Software Engineer', org: 'Equinix', years: '2025 - now' },
+  { role: 'Senior Software Engineer', org: 'Rampwin', years: '2024 - 2025' },
+  { role: 'Backend Engineer', org: 'CarDekho', years: '2022 - 2024' },
+]
+
+export const explore = ['Local LLMs', 'System design', 'Kubernetes', 'Event-driven systems', 'Developer tooling']
+
+export const arsenal = [
+  { group: 'Languages', items: ['Java', 'TypeScript', 'Node.js', 'Python', 'Go'] },
+  { group: 'Backend', items: ['Spring Boot', 'Express', 'Kafka', 'RabbitMQ', 'REST'] },
+  { group: 'Data', items: ['MySQL', 'MongoDB', 'Redis', 'Elasticsearch', 'DynamoDB'] },
+  { group: 'Platform', items: ['Docker', 'Kubernetes', 'Nginx', 'Jenkins', 'GitHub Actions'] },
+]
