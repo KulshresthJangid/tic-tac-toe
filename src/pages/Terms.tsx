@@ -5,38 +5,19 @@ const sections = [
   {
     title: 'Using this site',
     body: [
-      'This site describes my freelance backend engineering services. It is provided for general information and is not an offer that binds either of us until we sign a written agreement.',
-    ],
-  },
-  {
-    title: 'Client engagements',
-    body: [
-      'Paid work is covered by a written agreement that sets out scope, milestones, price, timeline, payment terms and what happens if scope changes. If anything on this site differs from that agreement, the agreement wins.',
-      'Timelines such as "3 weeks" describe a typical MVP scope. They become commitments only when they are written into your agreement.',
-    ],
-  },
-  {
-    title: 'Ownership of the work',
-    body: [
-      'Unless your agreement says otherwise, you own the code, documentation and infrastructure configuration built for you once it is delivered. I keep no rights over it and add no licensing strings.',
-    ],
-  },
-  {
-    title: 'Confidentiality',
-    body: [
-      'I treat what you share as confidential. I am happy to sign your NDA before we discuss anything sensitive, or to send a standard one.',
+      'This site is my personal engineering portfolio. It is provided for general information and is not an offer of services.',
     ],
   },
   {
     title: 'Results and case studies',
     body: [
-      'The figures on this site, such as latency and deployment improvements, come from work I did for past employers. Results on your project depend on your system, your data and your goals, so they are examples and not guarantees.',
+      'The figures on this site, such as latency and deployment improvements, come from work I did for past employers. Results elsewhere depend on the system, the data and the goals, so they are examples and not guarantees.',
     ],
   },
   {
     title: 'Limits of liability',
     body: [
-      'To the extent the law allows, I am not liable for indirect or consequential losses arising from use of this website. Liability for client work is set out in the engagement agreement.',
+      'To the extent the law allows, I am not liable for indirect or consequential losses arising from use of this website.',
     ],
   },
   {
@@ -48,7 +29,7 @@ const sections = [
 export default function Terms() {
   usePageMeta(
     'Terms of Service | Kulshresth Jangid',
-    'Terms for using this site and for freelance backend engineering engagements: written agreements, code ownership, confidentiality and results.',
+    'Terms for using this personal engineering portfolio: content, code samples, links and liability.',
     {
       canonical: 'https://buildwithkulshresth.com/terms',
       breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Terms', path: '/terms' }],
