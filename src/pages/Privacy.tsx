@@ -6,28 +6,27 @@ const sections = [
   {
     title: 'What I collect',
     body: [
-      'If you use the contact form I receive your name, email address, budget range and the project summary you type in. Nothing else is required.',
-      'If you book a call, the booking is handled by Calendly. They collect the details you give them, and their privacy policy applies to that data.',
+      'This site has no forms or accounts, so it does not collect your name or email. If you email me, I receive what you send.',
       'This site is served through Cloudflare, which records standard technical request data such as IP address, browser and pages requested, and may run privacy focused traffic analytics.',
-      'I also use Google Analytics 4 to count page views and clicks on links and the contact form, so I can see which pages are useful. It records pages visited, approximate location, device and the events listed above, not the contents of what you type into the form. Visitors in Europe are asked before it loads, and it does not run if you decline.',
+      'I also use Google Analytics 4 to count page views and clicks on links, so I can see which pages are useful. It records pages visited, approximate location, device and the events listed above, not anything you type. Visitors in Europe are asked before it loads, and it does not run if you decline.',
     ],
   },
   {
     title: 'How I use it',
     body: [
-      'I use your details only to reply to your enquiry and, if we work together, to run the project. I do not sell your data, share it for advertising, or add you to a mailing list.',
+      'I use any details you send only to reply to you. I do not sell your data, share it for advertising, or add you to a mailing list.',
     ],
   },
   {
     title: 'Who else touches it',
     body: [
-      'Form submissions pass through Web3Forms, which delivers them to my email. Bookings go through Calendly. Hosting and delivery run through Cloudflare and my own server. These providers process data only to provide those services.',
+      'Hosting and delivery run through Cloudflare and my own server. These providers process data only to provide those services.',
     ],
   },
   {
     title: 'Cookies',
     body: [
-      'This site does not set advertising cookies. Google Analytics sets its own analytics cookies, and only after you accept if you are in Europe. Third party services such as Calendly or Cloudflare may set cookies of their own when you use them.',
+      'This site does not set advertising cookies. Google Analytics sets its own analytics cookies, and only after you accept if you are in Europe. Third party services such as Cloudflare may set cookies of their own when you use them.',
     ],
   },
   {
@@ -47,7 +46,7 @@ const sections = [
 export default function Privacy() {
   usePageMeta(
     'Privacy | Kulshresth Jangid',
-    'How this site handles the details you send through the contact form, Calendly bookings and standard hosting logs.',
+    'How this portfolio handles analytics and standard hosting logs.',
     {
       canonical: 'https://buildwithkulshresth.com/privacy',
       breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Privacy', path: '/privacy' }],
