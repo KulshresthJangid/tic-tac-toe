@@ -4,6 +4,7 @@
 // run the SEO checks. Add a route here and it is prerendered, listed in the
 // sitemap and verified, with no other file to remember.
 import { projects } from '../data/projects'
+import { works } from '../data/site'
 import { posts } from '../data/posts'
 
 export type RouteKind = 'home' | 'page' | 'project' | 'blog-index' | 'blog-post'
@@ -24,12 +25,10 @@ export const seoRoutes: SeoRoute[] = [
   { path: '/about', kind: 'page', sources: ['src/pages/About.tsx'] },
   { path: '/privacy', kind: 'page', sources: ['src/pages/Privacy.tsx'] },
   { path: '/terms', kind: 'page', sources: ['src/pages/Terms.tsx'] },
-  { path: '/projects', kind: 'page', sources: ['src/pages/Projects.tsx', 'src/data/projects.ts'] },
-  ...projects.map((p) => ({ path: `/projects/${p.id}`, kind: 'project' as const, lastmod: p.dateModified })),
+  { path: '/projects', kind: 'page', sources: ['src/pages/Projects.tsx', 'src/data/site.ts'] },
+  ...works.map((w) => ({ path: `/projects/${w.id}`, kind: 'project' as const, lastmod: projects.find((p) => p.id === w.id)?.dateModified ?? '2026-12-02' })),
   { path: '/blog', kind: 'blog-index', lastmod: [...posts.map((p) => p.dateModified)].sort().pop() },
   ...posts.map((p) => ({ path: `/blog/${p.slug}`, kind: 'blog-post' as const, lastmod: p.dateModified })),
-  { path: '/apps', kind: 'page', sources: ['src/pages/Apps.tsx', 'src/data/apps.ts'] },
-  { path: '/productivity', kind: 'page', sources: ['src/pages/Productivity.tsx', 'src/data/productivity.ts'] },
 ]
 
 /** Routes that exist in the SPA but must never be indexed. nginx serves the app shell for these with noindex. */
