@@ -15,10 +15,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: 'Home', to: '/' },
-  { label: 'Blog', to: '/blog' },
-  { label: 'Case Studies', to: '/projects' },
-  { label: 'Productivity', to: '/productivity' },
-  { label: 'About', to: '/about' },
+  { label: 'Admin', to: '/admin' },
 ]
 
 export default function Navbar() {
