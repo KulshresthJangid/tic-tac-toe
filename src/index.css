@@ -12,6 +12,22 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  /* Inner pages of the five portfolio designs. Tokens come from src/design/theme.ts as CSS variables. */
+  .dz { background: var(--bg); color: var(--fg); font-family: var(--body-font); min-height: 100vh; }
+  .dz a { text-underline-offset: 4px; }
+  .dz-muted { color: var(--muted); }
+  .dz-accent { color: var(--accent); }
+  .dz-line { border-color: var(--line); }
+  .dz-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .dz-head { font-family: var(--head-font); font-weight: var(--head-weight); text-transform: var(--head-transform); letter-spacing: var(--head-tracking); line-height: 1.03; }
+  .dz-h1 { font-size: var(--h1); }
+  .dz-eyebrow { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+  .dz-link:hover { color: var(--accent); }
+  .dz-btn { border: 1px solid var(--line); border-radius: calc(var(--radius) * 2); padding: 0.5rem 1.1rem; }
+  .dz-btn:hover { border-color: var(--accent); color: var(--accent); }
+}
+
 @layer base {
   :root,
   :root[data-theme='dark'] {
