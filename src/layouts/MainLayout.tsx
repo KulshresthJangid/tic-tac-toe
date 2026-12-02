@@ -2,9 +2,9 @@ import { useEffect, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import LogoMark from '../components/LogoMark'
-import { services } from '../data/services'
 import { useAnalytics } from '../lib/analytics'
 import ConsentBanner from '../components/ConsentBanner'
+import { isVariantPath } from '../variants/pick'
 
 interface MainLayoutProps {
   children: ReactNode
@@ -12,7 +12,6 @@ interface MainLayoutProps {
 
 const footerLinks = [
   { label: 'Home', to: '/' },
-  { label: 'Services', to: '/hire' },
   { label: 'Case Studies', to: '/projects' },
   { label: 'Blog', to: '/blog' },
   { label: 'About', to: '/about' },
@@ -20,7 +19,7 @@ const footerLinks = [
 
 const socials = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kulshresth-jangid/' },
-  { label: 'GitHub', href: 'https://github.com/kulshresthjangid' },
+  { label: 'GitHub', href: 'https://github.com/KulshresthJangid' },
   { label: 'X', href: 'https://x.com/nerdy_ge3k' },
 ]
 
@@ -46,6 +45,17 @@ function useHashScroll() {
 export default function MainLayout({ children }: MainLayoutProps) {
   useHashScroll()
   useAnalytics()
+  const { pathname } = useLocation()
+
+  // Design variants ship their own chrome (nav, footer, theme), so skip the shared one.
+  if (isVariantPath(pathname)) {
+    return (
+      <>
+        {children}
+        <ConsentBanner />
+      </>
+    )
+  }
 
   return (
     <div className="grain min-h-screen flex flex-col">
@@ -58,7 +68,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
               <LogoMark size={36} />
               <div>
                 <p className="display text-2xl text-white leading-none">Kulshresth Jangid</p>
-                <p className="font-mono text-[11px] text-white/55 mt-1.5">Backend Engineer &middot; Jaipur, India</p>
+                <p className="font-mono text-[11px] text-white/55 mt-1.5">Software Engineer &middot; Jaipur, India</p>
               </div>
             </div>
           </div>
@@ -69,12 +79,6 @@ export default function MainLayout({ children }: MainLayoutProps) {
                 {l.label}
               </Link>
             ))}
-            <Link to={{ pathname: '/', hash: '#faq' }} className="hover:text-white transition-colors">
-              FAQ
-            </Link>
-            <Link to={{ pathname: '/', hash: '#contact' }} className="hover:text-white transition-colors">
-              Contact
-            </Link>
           </nav>
 
           <div className="flex md:justify-end gap-5 text-sm text-white/70">
@@ -86,23 +90,9 @@ export default function MainLayout({ children }: MainLayoutProps) {
           </div>
         </div>
 
-        <nav aria-label="Services" className="border-t border-white/[0.08]">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/70">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-white/55">Services</span>
-            {services.map((s) => (
-              <Link key={s.slug} to={`/services/${s.slug}`} className="hover:text-white transition-colors">
-                {s.navLabel}
-              </Link>
-            ))}
-          </div>
-        </nav>
-
         <div className="border-t border-white/[0.08]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-[11px] text-white/55 leading-relaxed">
-            <span>&copy; {new Date().getFullYear()} Kulshresth Jangid. Client work is covered by a written agreement.</span>
-            <span className="max-w-xl lg:text-center">
-              This site is not part of the Facebook website or Facebook Inc. This site is not endorsed by Facebook in any way.
-            </span>
+            <span>&copy; {new Date().getFullYear()} Kulshresth Jangid.</span>
             <span className="flex gap-3">
               <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
               <span aria-hidden>|</span>
