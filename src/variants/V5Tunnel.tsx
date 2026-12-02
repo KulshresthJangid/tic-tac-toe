@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE, works } from '../data/site'
 import { DesignSwitcher, useVariantMeta, usePrefersReducedMotion } from './Shared'
@@ -78,6 +78,27 @@ export default function V5Tunnel() {
     return () => document.removeEventListener('keydown', f)
   }, [wide, reduced])
 
+  // Scroll wheel and trackpad walk the tunnel. At either end (or once the page itself is scrolled) the page scrolls normally.
+  const last = useRef(-1000)
+  const selRef = useRef(sel)
+  selRef.current = sel
+  useEffect(() => {
+    if (!wide || reduced) return
+    const onWheel = (e: WheelEvent) => {
+      if (window.scrollY > 4) return
+      const dir = Math.sign(e.deltaY)
+      const cur = selRef.current
+      if (!dir || (dir > 0 && cur >= works.length - 1) || (dir < 0 && cur <= 0)) return
+      e.preventDefault()
+      const now = performance.now()
+      if (now - last.current < 650 || Math.abs(e.deltaY) < 4) return
+      last.current = now
+      setSel(cur + dir)
+    }
+    window.addEventListener('wheel', onWheel, { passive: false })
+    return () => window.removeEventListener('wheel', onWheel)
+  }, [wide, reduced])
+
   const w = works[sel]
   const useTunnel = wide && !reduced
 
@@ -95,7 +116,8 @@ export default function V5Tunnel() {
               <div className="mx-auto mt-2 h-px w-48 bg-white/15"><div className="h-px transition-all duration-700" style={{ width: `${((sel + 1) / works.length) * 100}%`, background: ACCENT }} /></div>
               <p className="mt-4 text-5xl sm:text-7xl" style={serif}>{w.name}</p>
               <p className="mt-2 text-sm text-white/60 max-w-xl mx-auto">{w.problem}</p>
-              <p className="mt-5 font-mono text-sm flex justify-center gap-8">
+              <p className="mt-3 font-mono text-[10px] text-white/35">Scroll, use ↑ ↓, or click a name</p>
+              <p className="mt-4 font-mono text-sm flex justify-center gap-8">
                 <Link to={w.href} style={{ color: ACCENT }}>Step inside →</Link>
                 {w.live && <a href={w.live} target="_blank" rel="noopener noreferrer" className="text-white/70">Open in a new tab ↗</a>}
               </p>
