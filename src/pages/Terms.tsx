@@ -1,4 +1,5 @@
 import { usePageMeta } from '../hooks/usePageMeta'
+import DesignShell from '../design/DesignShell'
 import { EMAIL } from '../lib/contact'
 
 const sections = [
@@ -37,34 +38,27 @@ export default function Terms() {
   )
 
   return (
-    <div className="max-w-3xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-      <p className="eyebrow mb-4">Legal</p>
-      <h1 className="display text-5xl sm:text-6xl text-white leading-[1.05]">Terms of Service</h1>
-      <p className="mt-6 text-white/70 leading-relaxed">
-        Plain language terms for this website and for working with me. Last updated November 2026.
-      </p>
-
-      <div className="mt-12 space-y-10">
-        {sections.map((s) => (
-          <section key={s.title}>
-            <h2 className="display text-3xl text-white">{s.title}</h2>
-            <div className="mt-3 space-y-3">
-              {s.body.map((p) => (
-                <p key={p} className="text-white/70 leading-relaxed">
-                  {p}
-                </p>
-              ))}
-            </div>
-          </section>
-        ))}
+    <DesignShell>
+      <div className="max-w-3xl">
+        <p className="dz-eyebrow">Legal</p>
+        <h1 className="dz-head dz-h1 mt-4">Terms of Service</h1>
+        <p className="mt-6 dz-muted leading-relaxed">Plain language terms for this website. Last updated December 2026.</p>
+        <div className="mt-12 space-y-10">
+          {sections.map((s) => (
+            <section key={s.title}>
+              <h2 className="dz-head text-3xl">{s.title}</h2>
+              <div className="mt-3 space-y-3">
+                {s.body.map((p) => (
+                  <p key={p} className="dz-muted leading-relaxed">{p}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+        <p className="mt-14 dz-muted">
+          Questions: <a href={`mailto:${EMAIL}`} className="dz-accent underline">{EMAIL}</a>
+        </p>
       </div>
-
-      <p className="mt-14 text-white/70">
-        Questions:{' '}
-        <a href={`mailto:${EMAIL}`} className="text-signal hover:underline">
-          {EMAIL}
-        </a>
-      </p>
-    </div>
+    </DesignShell>
   )
 }
