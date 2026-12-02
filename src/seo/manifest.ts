@@ -4,10 +4,9 @@
 // run the SEO checks. Add a route here and it is prerendered, listed in the
 // sitemap and verified, with no other file to remember.
 import { projects } from '../data/projects'
-import { services } from '../data/services'
 import { posts } from '../data/posts'
 
-export type RouteKind = 'home' | 'page' | 'project' | 'service' | 'blog-index' | 'blog-post'
+export type RouteKind = 'home' | 'page' | 'project' | 'blog-index' | 'blog-post'
 
 export interface SeoRoute {
   path: string
@@ -21,14 +20,12 @@ export interface SeoRoute {
 }
 
 export const seoRoutes: SeoRoute[] = [
-  { path: '/', kind: 'home', sources: ['src/pages/Home.tsx'] },
+  { path: '/', kind: 'home', sources: ['src/variants/RandomHome.tsx', 'src/data/site.ts'] },
   { path: '/about', kind: 'page', sources: ['src/pages/About.tsx'] },
-  { path: '/hire', kind: 'page', sources: ['src/pages/Hire.tsx'] },
   { path: '/privacy', kind: 'page', sources: ['src/pages/Privacy.tsx'] },
   { path: '/terms', kind: 'page', sources: ['src/pages/Terms.tsx'] },
   { path: '/projects', kind: 'page', sources: ['src/pages/Projects.tsx', 'src/data/projects.ts'] },
   ...projects.map((p) => ({ path: `/projects/${p.id}`, kind: 'project' as const, lastmod: p.dateModified })),
-  ...services.map((s) => ({ path: `/services/${s.slug}`, kind: 'service' as const, lastmod: s.lastmod })),
   { path: '/blog', kind: 'blog-index', lastmod: [...posts.map((p) => p.dateModified)].sort().pop() },
   ...posts.map((p) => ({ path: `/blog/${p.slug}`, kind: 'blog-post' as const, lastmod: p.dateModified })),
   { path: '/apps', kind: 'page', sources: ['src/pages/Apps.tsx', 'src/data/apps.ts'] },
