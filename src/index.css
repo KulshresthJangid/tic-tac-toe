@@ -36,6 +36,11 @@
     --grain: 0.03;
   }
 
+  /* The five portfolio designs bring their own palettes: pin `white` to true white so they ignore the site theme toggle. */
+  .variant-root {
+    --c-fg: 255 255 255;
+  }
+
   *,
   *::before,
   *::after {
