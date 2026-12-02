@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { CALENDLY_URL } from './contact'
 
 /**
  * GA4 measurement ID. Leave empty to disable analytics entirely (the default
@@ -143,7 +142,7 @@ export function useAnalytics(): void {
       const page_path = window.location.pathname
       const ctaName =
         a.dataset.cta ??
-        (a.href.startsWith(CALENDLY_URL) ? 'book_call' : a.protocol === 'mailto:' ? 'email' : undefined)
+        (a.protocol === 'mailto:' ? 'email' : undefined)
       if (ctaName) {
         track('cta_click', { cta_name: ctaName, link_url: a.href, page_path })
       }
