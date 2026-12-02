@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react'
+
 // Picks which of the five portfolio designs a visitor sees at "/".
 // - ?v=1..5 forces one (handy for sharing a specific design)
 // - otherwise random, never the same design twice in a row for the same browser
@@ -20,10 +22,6 @@ export const VARIANTS: VariantMeta[] = [
 
 const LAST_KEY = 'bwk-design-last'
 
-export function isVariantPath(pathname: string): boolean {
-  const p = pathname.replace(/\/+$/, '') || '/'
-  return p === '/' || VARIANTS.some((v) => v.path === p)
-}
 
 function safe<T>(fn: () => T, fallback: T): T {
   try {
@@ -50,5 +48,34 @@ export function reshuffle(current: number): VariantMeta['n'] {
   const pool = VARIANTS.map((v) => v.n).filter((n) => n !== current)
   const next = pool[Math.floor(Math.random() * pool.length)]
   safe(() => localStorage.setItem(LAST_KEY, String(next)), null)
+  setDesign(next)
   return next
+}
+
+// --- Current design, shared by the home page and every inner page ---------------------------
+// Chosen once per page load (random), then kept while the visitor clicks around, so a project or
+// About page always matches the design they landed on. A full reload picks again.
+let chosen: VariantMeta['n'] | undefined
+const listeners = new Set<() => void>()
+
+export function getDesign(): VariantMeta['n'] {
+  if (!chosen) chosen = pickVariant()
+  return chosen
+}
+
+export function setDesign(n: VariantMeta['n']) {
+  if (chosen === n) return
+  chosen = n
+  listeners.forEach((l) => l())
+}
+
+export function useDesign(): VariantMeta['n'] {
+  return useSyncExternalStore(
+    (cb) => {
+      listeners.add(cb)
+      return () => listeners.delete(cb)
+    },
+    getDesign,
+    () => 1,
+  )
 }

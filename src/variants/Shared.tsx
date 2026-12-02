@@ -1,11 +1,15 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Shuffle, X } from 'lucide-react'
-import { VARIANTS, reshuffle } from './pick'
+import { VARIANTS, reshuffle, setDesign } from './pick'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { SITE, type Work } from '../data/site'
 
 export function useVariantMeta(path: string) {
+  const v = VARIANTS.find((x) => x.path === path)
+  useEffect(() => {
+    if (v) setDesign(v.n)
+  }, [v])
   usePageMeta(
     'Kulshresth Jangid | Software Engineer · Backend & Systems',
     'Kulshresth Jangid, software engineer in Jaipur. Backend systems, microservices, auth and a self-hosted homelab. Case studies and notes.',
@@ -22,7 +26,6 @@ export function useVariantMeta(path: string) {
       },
     },
   )
-  void path
 }
 
 /** Small fixed control to compare the five designs. Delete the <DesignSwitcher /> line in a variant to remove it. */

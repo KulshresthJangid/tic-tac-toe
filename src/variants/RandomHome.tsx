@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { VARIANTS, pickVariant } from './pick'
+import { VARIANTS, getDesign } from './pick'
 import V1Axon from './V1Axon'
 import V2Metrics from './V2Metrics'
 import V3Profile from './V3Profile'
@@ -60,7 +60,7 @@ function Loader({ onDone }: { onDone: () => void }) {
 
 /** "/" shows one of the five designs at random (see pick.ts), behind a short loader. */
 export default function RandomHome() {
-  const [n] = useState(pickVariant)
+  const [n] = useState(getDesign)
   // Headless browsers (the SEO prerender) skip the loader so the static HTML has real content.
   const [loading, setLoading] = useState(() => typeof navigator !== 'undefined' && !navigator.webdriver)
   const V = MAP[n]
