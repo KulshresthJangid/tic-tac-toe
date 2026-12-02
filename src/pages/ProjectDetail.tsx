@@ -6,7 +6,6 @@ import { projects } from '../data/projects'
 import GlassCard from '../components/GlassCard'
 import StatusBadge from '../components/StatusBadge'
 import Breadcrumbs from '../components/Breadcrumbs'
-import { projectServiceLinks } from '../data/services'
 import { posts } from '../data/posts'
 import { track } from '../lib/analytics'
 import { absoluteUrl, breadcrumbLd, AUTHOR, PUBLISHER } from '../lib/seo'
@@ -180,15 +179,10 @@ export default function ProjectDetail() {
           </GlassCard>
         )}
 
-        {(projectServiceLinks[project.id] || posts.some((p) => p.projectId === project.id)) && (
+        {posts.some((p) => p.projectId === project.id) && (
           <nav aria-label="Related" className="border-t border-white/[0.1] pt-6 space-y-2">
             <p className="text-[10px] font-mono text-white/50 uppercase tracking-wider">Related</p>
             <ul className="space-y-1.5 text-sm">
-              {(projectServiceLinks[project.id] ?? []).map((l) => (
-                <li key={l.slug}>
-                  Hire me for <Link to={`/services/${l.slug}`} className="text-signal hover:underline">{l.anchor}</Link>
-                </li>
-              ))}
               {posts
                 .filter((p) => p.projectId === project.id)
                 .map((p) => (

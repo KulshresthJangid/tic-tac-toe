@@ -23,8 +23,6 @@ export interface Post {
   tags: string[]
   /** The case study this post expands on. */
   projectId: string
-  /** Service page this post should link to. */
-  serviceSlug: string
   body: PostBlock[]
 }
 
@@ -41,7 +39,6 @@ export const posts: Post[] = [
     dateModified: '2026-11-21',
     tags: ['Webhooks', 'Node.js', 'Stripe', 'Security'],
     projectId: 'webhook-proxy',
-    serviceSlug: 'node-typescript-api-development',
     body: [
       {
         t: 'p',
@@ -144,7 +141,6 @@ export function verifyStripeSignature(
     dateModified: '2026-11-21',
     tags: ['SRE', 'Prometheus', 'SLO', 'Observability'],
     projectId: 'slo-observability',
-    serviceSlug: 'api-performance-optimization',
     body: [
       {
         t: 'p',
@@ -233,7 +229,6 @@ export function verifyStripeSignature(
     dateModified: '2026-11-21',
     tags: ['OIDC', 'Spring Boot', 'Security', 'Multi-tenancy'],
     projectId: 'sso-platform',
-    serviceSlug: 'saas-backend-development',
     body: [
       {
         t: 'p',

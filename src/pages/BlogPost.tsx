@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { getPost, type PostBlock } from '../data/posts'
-import { getService } from '../data/services'
 import { projects } from '../data/projects'
 import { absoluteUrl, breadcrumbLd, AUTHOR, PUBLISHER } from '../lib/seo'
 import Breadcrumbs from '../components/Breadcrumbs'
@@ -96,7 +95,6 @@ export default function BlogPost() {
   if (!post) return <NotFound />
 
   const project = projects.find((p) => p.id === post.projectId)
-  const service = getService(post.serviceSlug)
 
   return (
     <article className="max-w-3xl mx-auto px-5 sm:px-8 py-12 space-y-6">
@@ -128,15 +126,6 @@ export default function BlogPost() {
                 {project.title} case study
               </Link>
               .{' '}
-            </>
-          )}
-          {service && (
-            <>
-              If you need this kind of work, see my{' '}
-              <Link to={`/services/${service.slug}`} className="text-signal hover:underline">
-                {service.navLabel} service
-              </Link>
-              .
             </>
           )}
         </p>
