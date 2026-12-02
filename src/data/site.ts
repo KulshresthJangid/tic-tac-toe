@@ -150,3 +150,43 @@ export const arsenal = [
   { group: 'Data', items: ['MySQL', 'MongoDB', 'Redis', 'Elasticsearch', 'DynamoDB'] },
   { group: 'Platform', items: ['Docker', 'Kubernetes', 'Nginx', 'Jenkins', 'GitHub Actions'] },
 ]
+
+/** Roles, from the resume copy that was already public on this site. Confirm before relying on any figure. */
+export const experience = [
+  {
+    role: 'Senior Software Engineer',
+    org: 'Equinix',
+    years: 'Jun 2025 - present',
+    where: 'Remote, India',
+    notes: [
+      'Rewrote the Spring Boot data-access layer with targeted query work and composite indexes: MySQL p99 latency down 40%, API latency down 35%.',
+      'Built a canary deployment pipeline that rolls back automatically on error-budget burn rate: deployment failure rate down 30%.',
+      'Added Pact contract tests to CI so breaking API changes fail the pull request, not the release.',
+      'Led incident response and postmortems; wrote runbooks covering 12 failure modes.',
+    ],
+  },
+  {
+    role: 'Senior Software Engineer',
+    org: 'Rampwin',
+    years: 'Dec 2024 - May 2025',
+    where: 'Jaipur, India',
+    notes: [
+      'Led a monolith-to-microservices migration: event storming into 6 bounded contexts, strangler-fig cutover behind feature flags.',
+      'MTTR down 28% because failures stay inside one domain.',
+      'Designed saga orchestration for checkout and order flows with compensating transactions and idempotent retries.',
+      'Tuned MongoDB under heavy writes: compound indexes, write concern, read-replica routing.',
+    ],
+  },
+  {
+    role: 'Backend Engineer',
+    org: 'CarDekho',
+    years: 'Jan 2022 - Nov 2024',
+    where: 'Jaipur, India',
+    notes: [
+      'Built a chatbot automation system on a branching decision engine; weekly engagement up 20%.',
+      'Removed N+1 queries, redesigned indexes and the Redis strategy: p99 database latency down 40%.',
+      'Raised the Redis cache hit rate from 54% to 87% with domain-aligned invalidation.',
+      'Led a zero-downtime LMS migration using dual writes and a progressive cutover.',
+    ],
+  },
+]
