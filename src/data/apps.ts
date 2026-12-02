@@ -76,7 +76,7 @@ export const appServices: AppService[] = [
     id: 'session-logger',
     name: 'Session Logger',
     description:
-      'Freelance session tracker: one-click time tracking, billing snapshots, monthly reports with CSV export. React + Express + Prisma + PostgreSQL.',
+      'Session time tracker: one-click time tracking, billing snapshots, monthly reports with CSV export. React + Express + Prisma + PostgreSQL.',
     route: '/session-logger',
     externalUrl: 'https://buildwithkulshresth.com/session-logger',
     status: 'ONLINE',
