@@ -5,6 +5,7 @@ import V2Metrics from './V2Metrics'
 import V3Profile from './V3Profile'
 import V4Type from './V4Type'
 import V5Tunnel from './V5Tunnel'
+import SiteFooter from './SiteFooter'
 
 const MAP = { 1: V1Axon, 2: V2Metrics, 3: V3Profile, 4: V4Type, 5: V5Tunnel } as const
 const LOADER_MS = 1700
@@ -66,6 +67,7 @@ export default function RandomHome() {
   return (
     <>
       <V />
+      <SiteFooter />
       {loading && <Loader onDone={() => setLoading(false)} />}
     </>
   )
