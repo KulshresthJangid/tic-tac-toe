@@ -18,8 +18,6 @@ export default function SiteFooter() {
             <li><Link className="hover:text-white" to="/about">About</Link></li>
             <li><Link className="hover:text-white" to="/projects">Case studies</Link></li>
             <li><Link className="hover:text-white" to="/blog">Blog</Link></li>
-            <li><Link className="hover:text-white" to="/apps">Apps</Link></li>
-            <li><Link className="hover:text-white" to="/productivity">Productivity</Link></li>
           </ul>
         </nav>
         <nav aria-label="Case studies">
