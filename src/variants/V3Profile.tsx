@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { SITE, explore, timeline, works } from '../data/site'
+import { SITE, arsenal, explore, timeline, works } from '../data/site'
 import { DesignSwitcher, useVariantMeta } from './Shared'
 
 const steps = [
@@ -18,15 +18,59 @@ export default function V3Profile() {
   const cur = works[0]
   return (
     <div className="variant-root min-h-screen bg-[#EDEBE6] text-[#1B1B1B] font-sans">
-      <main className="max-w-5xl mx-auto px-5 py-16 sm:py-24">
-        <div className="w-20 h-20 rounded-2xl bg-[#F26B21] grid place-items-center text-white text-4xl font-semibold" aria-hidden="true">K</div>
-        <h1 className="mt-8 text-4xl sm:text-6xl font-medium tracking-tight leading-[1.05] max-w-3xl">
-          Hi, I&apos;m {SITE.first}, a {SITE.role.toLowerCase()} at {SITE.employer}.{' '}
-          <span className="text-black/40">I build and run backend systems: microservices, event pipelines and auth.</span>
-        </h1>
-        <p className="mt-6 max-w-xl text-black/60 leading-relaxed">
-          {SITE.years} years of backend work. I like knowing how a system behaves when it is under load, and I run my own server at home to keep that knowledge honest.
-        </p>
+      <main className="max-w-6xl mx-auto px-5 py-14 sm:py-20">
+        <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-14 items-start">
+          <div>
+            <div className="w-16 h-16 rounded-2xl bg-[#F26B21] grid place-items-center text-white text-3xl font-semibold" aria-hidden="true">K</div>
+            <h1 className="mt-7 text-4xl sm:text-5xl xl:text-6xl font-medium tracking-tight leading-[1.05]">
+              Hi, I&apos;m {SITE.first}, a {SITE.role.toLowerCase()} at {SITE.employer}.{' '}
+              <span className="text-black/40">I build and run backend systems: microservices, event pipelines and auth.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-black/60 leading-relaxed">
+              {SITE.years} years of backend work. I like knowing how a system behaves when it is under load, and I run my own server at home to keep that knowledge honest.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3 text-sm">
+              <a className="px-5 py-2.5 rounded-full bg-[#1B1B1B] text-white hover:bg-[#F26B21] transition-colors" href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a className="px-5 py-2.5 rounded-full bg-white border border-black/10 hover:border-black/40 transition-colors" href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a className="px-5 py-2.5 rounded-full bg-white border border-black/10 hover:border-black/40 transition-colors" href={SITE.links.email}>Email</a>
+            </div>
+          </div>
+
+          <div className="space-y-5">
+            <div className={card}>
+              <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-black/45">
+                <span className="relative flex w-2 h-2"><span className="absolute inset-0 rounded-full bg-[#22c55e] animate-ping opacity-60" /><span className="relative w-2 h-2 rounded-full bg-[#22c55e]" /></span>
+                Right now
+              </p>
+              <p className="mt-3 text-lg font-medium">{SITE.role} at {SITE.employer}</p>
+              <p className="text-sm text-black/55">{SITE.location} · building Kaizex and Vault SSO on the side</p>
+            </div>
+            <dl className="grid grid-cols-3 gap-3 text-center">
+              {[
+                [SITE.years, 'years in backend'],
+                [String(timeline.length), 'engineering roles'],
+                [String(works.length), 'systems to read'],
+              ].map(([v, l]) => (
+                <div key={l} className="rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+                  <dt className="sr-only">{l}</dt>
+                  <dd className="text-3xl font-medium">{v}</dd>
+                  <p className="text-[11px] text-black/45 mt-1 leading-tight">{l}</p>
+                </div>
+              ))}
+            </dl>
+            <div className={card}>
+              <p className="text-xs uppercase tracking-widest text-black/45 mb-3">Day to day</p>
+              <div className="space-y-2.5">
+                {arsenal.map((g) => (
+                  <div key={g.group} className="grid grid-cols-[4.5rem_1fr] gap-2 text-sm items-baseline">
+                    <span className="text-black/40 text-xs">{g.group}</span>
+                    <span>{g.items.slice(0, 4).join(' · ')}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           <section className={card} aria-label="Experience">
