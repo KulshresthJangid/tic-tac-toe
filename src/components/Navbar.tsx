@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CalendarDays, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import LogoMark from './LogoMark'
 import { useTheme } from '../context/ThemeContext'
-import { CALENDLY_URL } from '../lib/contact'
-import { services } from '../data/services'
+import { LINKEDIN_URL } from '../lib/contact'
 
 interface NavItem {
   label: string
@@ -14,16 +13,12 @@ interface NavItem {
   children?: { label: string; to: string }[]
 }
 
-const serviceLinks = services.map((s) => ({ label: s.navLabel, to: `/services/${s.slug}` }))
-
 const navItems: NavItem[] = [
   { label: 'Home', to: '/' },
-  { label: 'Services', to: '/hire', children: serviceLinks },
   { label: 'Blog', to: '/blog' },
   { label: 'Case Studies', to: '/projects' },
   { label: 'Productivity', to: '/productivity' },
   { label: 'About', to: '/about' },
-  { label: 'FAQ', to: '/', hash: '#faq' },
 ]
 
 export default function Navbar() {
@@ -42,8 +37,7 @@ export default function Navbar() {
   }, [])
 
   const isActive = (item: NavItem) => {
-    if (item.hash) return pathname === '/' && hash === item.hash
-    if (item.to === '/') return pathname === '/' && hash !== '#faq'
+    if (item.to === '/') return pathname === '/'
     return pathname === item.to || pathname.startsWith(item.to + '/')
   }
 
@@ -76,11 +70,11 @@ export default function Navbar() {
               <Link
                 to={{ pathname: item.to, hash: item.hash }}
                 className={`relative px-4 py-2 text-sm transition-colors duration-200 ${
-                  isActive(item) || (item.children && pathname.startsWith('/services/')) ? 'text-white' : 'text-white/65 hover:text-white'
+                  isActive(item) ? 'text-white' : 'text-white/65 hover:text-white'
                 }`}
               >
                 {item.label}
-                {(isActive(item) || (item.children && pathname.startsWith('/services/'))) && (
+                {isActive(item) && (
                   <motion.span layoutId="nav-dot" className="absolute left-4 right-4 -bottom-0.5 h-0.5 rounded-full bg-signal" />
                 )}
               </Link>
@@ -106,13 +100,13 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           {themeButton}
           <a
-            href={CALENDLY_URL}
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-2 pl-4 pr-3.5 py-2.5 rounded-full bg-signal text-ink text-sm font-medium hover:bg-white transition-colors duration-200"
           >
-            Book a call
-            <CalendarDays size={15} />
+            Get in touch
+            <ArrowUpRight size={15} />
           </a>
           <button
             type="button"
@@ -155,13 +149,13 @@ export default function Navbar() {
                 </div>
               ))}
               <a
-                href={CALENDLY_URL}
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-signal text-ink font-medium"
               >
-                Book a call
-                <CalendarDays size={16} />
+                Get in touch
+                <ArrowUpRight size={16} />
               </a>
             </nav>
           </motion.div>
