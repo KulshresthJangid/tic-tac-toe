@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { GenZProvider } from './context/GenZContext'
 import { ThemeProvider } from './context/ThemeContext'
 import MainLayout from './layouts/MainLayout'
 import RandomHome from './variants/RandomHome'
@@ -11,9 +10,7 @@ import V4Type from './variants/V4Type'
 import V5Tunnel from './variants/V5Tunnel'
 import Projects from './pages/Projects'
 import ProjectDetail from './pages/ProjectDetail'
-import Apps from './pages/Apps'
 import About from './pages/About'
-import Productivity from './pages/Productivity'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import Blog from './pages/Blog'
@@ -33,7 +30,6 @@ const AIMLRoadmap = lazy(() => import('./pages/AIMLRoadmap'))
 export default function App() {
   return (
     <ThemeProvider>
-    <GenZProvider>
       <BrowserRouter>
         <MainLayout>
           <Suspense fallback={null}>
@@ -46,9 +42,9 @@ export default function App() {
               <Route path="/v5-tunnel" element={<V5Tunnel />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/projects/:id" element={<ProjectDetail />} />
-              <Route path="/apps" element={<Apps />} />
+              <Route path="/apps" element={<Navigate to="/projects" replace />} />
               <Route path="/about" element={<About />} />
-              <Route path="/productivity" element={<Productivity />} />
+              <Route path="/productivity" element={<Navigate to="/" replace />} />
               <Route path="/hire" element={<Navigate to="/" replace />} />
               <Route path="/services/*" element={<Navigate to="/" replace />} />
               <Route path="/blog" element={<Blog />} />
@@ -66,7 +62,6 @@ export default function App() {
           </Suspense>
         </MainLayout>
       </BrowserRouter>
-    </GenZProvider>
     </ThemeProvider>
   )
 }
