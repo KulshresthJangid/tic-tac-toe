@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Shuffle, X } from 'lucide-react'
 import { VARIANTS, reshuffle, setDesign } from './pick'
 import { usePageMeta } from '../hooks/usePageMeta'
-import { SITE, type Work } from '../data/site'
+import type { Work } from '../data/site'
 
 export function useVariantMeta(path: string) {
   const v = VARIANTS.find((x) => x.path === path)
@@ -15,18 +15,6 @@ export function useVariantMeta(path: string) {
     'Kulshresth Jangid, software engineer in Jaipur. Backend systems, microservices, auth and a self-hosted homelab. Case studies and notes.',
     {
       canonical: 'https://buildwithkulshresth.com/',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@type': 'Person',
-        name: SITE.name,
-        alternateName: ['Kulshresth', 'Kulshresth J'],
-        jobTitle: SITE.role,
-        url: 'https://buildwithkulshresth.com/',
-        sameAs: [SITE.links.github, SITE.links.linkedin, SITE.links.x],
-        worksFor: { '@type': 'Organization', name: SITE.employer },
-        knowsAbout: ['Backend engineering', 'Microservices', 'Distributed systems', 'CI/CD', 'Site reliability', 'Java', 'Spring Boot', 'Node.js', 'Kubernetes'],
-        address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressCountry: 'IN' },
-      },
     },
   )
 }
