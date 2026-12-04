@@ -29,7 +29,7 @@ export default function Projects() {
               <span className="dz-muted text-sm">{String(i + 1).padStart(2, '0')}</span>
               <span>
                 <span className="dz-head text-2xl sm:text-4xl group-hover:text-[color:var(--accent)] transition-colors">{w.name}</span>
-                <span className="block mt-2 dz-muted max-w-2xl">{w.problem}</span>
+                <span className="block mt-2 dz-muted max-w-2xl">{w.anchor ? <>{w.anchor}. </> : null}{w.problem}</span>
               </span>
               <span className="dz-muted text-[11px] uppercase tracking-widest">{w.tag}</span>
             </Link>

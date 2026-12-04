@@ -9,7 +9,7 @@ export default function SiteFooter() {
         <div>
           <p className="text-white text-lg">{SITE.name}</p>
           <p className="mt-3 leading-relaxed max-w-md">
-            {SITE.role} in {SITE.location}. {SITE.positioning} Case studies below are systems I built or ran; the write-ups cover the problem, the design, how it runs and what changed.
+            {SITE.name} ({SITE.first}) is a {SITE.role.toLowerCase()} in {SITE.location}. {SITE.positioning} Case studies below are systems I built or ran; the write-ups cover the problem, the design, how it runs and what changed.
           </p>
         </div>
         <nav aria-label="Site">
@@ -23,8 +23,8 @@ export default function SiteFooter() {
         <nav aria-label="Case studies">
           <p className="text-white/40 text-xs uppercase tracking-widest mb-3">Work</p>
           <ul className="space-y-2">
-            {works.filter((w) => w.id !== 'homelab').slice(0, 6).map((w) => (
-              <li key={w.id}><Link className="hover:text-white" to={w.href}>{w.name}</Link></li>
+            {works.filter((w) => w.anchor).map((w) => (
+              <li key={w.id}><Link className="hover:text-white" to={w.href}>{w.anchor}</Link></li>
             ))}
           </ul>
         </nav>
