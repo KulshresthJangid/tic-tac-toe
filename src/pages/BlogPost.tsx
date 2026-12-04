@@ -4,7 +4,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import DesignShell from '../design/DesignShell'
 import { getPost, type PostBlock } from '../data/posts'
 import { projects } from '../data/projects'
-import { absoluteUrl, AUTHOR, PUBLISHER } from '../lib/seo'
+import { isoDate, absoluteUrl, AUTHOR, PUBLISHER } from '../lib/seo'
 import NotFound from './NotFound'
 
 function Inline({ text }: { text: string }) {
@@ -60,8 +60,8 @@ export default function BlogPost() {
           url: absoluteUrl(path),
           mainEntityOfPage: absoluteUrl(path),
           image: absoluteUrl('/og-image.png'),
-          datePublished: post.datePublished,
-          dateModified: post.dateModified,
+          datePublished: isoDate(post.datePublished),
+          dateModified: isoDate(post.dateModified),
           author: AUTHOR,
           publisher: PUBLISHER,
           keywords: post.tags.join(', '),

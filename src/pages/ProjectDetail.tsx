@@ -4,7 +4,7 @@ import DesignShell from '../design/DesignShell'
 import { works } from '../data/site'
 import { projects } from '../data/projects'
 import { posts } from '../data/posts'
-import { absoluteUrl, AUTHOR, PUBLISHER } from '../lib/seo'
+import { isoDate, absoluteUrl, AUTHOR, PUBLISHER } from '../lib/seo'
 
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>()
@@ -28,8 +28,8 @@ export default function ProjectDetail() {
               url: absoluteUrl(path),
               mainEntityOfPage: absoluteUrl(path),
               image: absoluteUrl('/og-image.png'),
-              datePublished: project?.datePublished ?? '2026-12-02',
-              dateModified: project?.dateModified ?? '2026-12-02',
+              datePublished: isoDate(project?.datePublished ?? '2026-12-02'),
+              dateModified: isoDate(project?.dateModified ?? '2026-12-02'),
               author: AUTHOR,
               publisher: PUBLISHER,
               keywords: work.stack.join(', '),

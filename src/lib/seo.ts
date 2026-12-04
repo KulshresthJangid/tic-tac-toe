@@ -36,3 +36,8 @@ export const PUBLISHER = {
   name: 'Kulshresth Jangid',
   url: SITE_URL,
 } as const
+
+/** Schema.org dates with a time and timezone (Rich Results Test warns on bare YYYY-MM-DD). */
+export function isoDate(d: string): string {
+  return /T/.test(d) ? d : `${d}T09:00:00+05:30`
+}
