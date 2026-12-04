@@ -131,7 +131,7 @@ export function verifyStripeSignature(
   },
   {
     slug: 'multi-window-burn-rate-alerting-slo',
-    title: 'Multi-Window Burn-Rate Alerting for SLOs',
+    title: 'Multi-Window Burn-Rate Alerting for SLOs (with Rules)',
     description:
       'Replace noisy CPU and error-rate alerts with SLO burn-rate alerting. Error budget math, Prometheus rules and the thresholds from the Google SRE Workbook.',
     h1: 'Multi-window burn-rate alerting: from noisy alerts to error budgets',
