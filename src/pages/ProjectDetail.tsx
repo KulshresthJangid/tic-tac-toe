@@ -12,8 +12,8 @@ export default function ProjectDetail() {
   const project = projects.find((p) => p.id === id)
   const path = `/projects/${id ?? ''}`
   usePageMeta(
-    work ? `${work.name} Case Study | Kulshresth Jangid` : 'Not found | Kulshresth Jangid',
-    work ? work.summary.slice(0, 150).replace(/\s+\S*$/, '') + '.' : undefined,
+    work ? (work.seoTitle ?? `${work.name} Case Study | Kulshresth Jangid`) : 'Not found | Kulshresth Jangid',
+    work ? (work.seoDesc ?? work.summary.slice(0, 150).replace(/\s+\S*$/, '') + '.') : undefined,
     {
       canonical: work ? absoluteUrl(path) : undefined,
       noindex: !work,
@@ -23,7 +23,7 @@ export default function ProjectDetail() {
             {
               '@context': 'https://schema.org',
               '@type': 'TechArticle',
-              headline: `${work.name}: case study`,
+              headline: work.h1 ?? `${work.name}: case study`,
               description: work.summary,
               url: absoluteUrl(path),
               mainEntityOfPage: absoluteUrl(path),
@@ -45,6 +45,15 @@ export default function ProjectDetail() {
               author: AUTHOR,
               ...(work.github ? { codeRepository: work.github } : {}),
             },
+            ...(work.faq
+              ? [
+                  {
+                    '@context': 'https://schema.org',
+                    '@type': 'FAQPage',
+                    mainEntity: work.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+                  },
+                ]
+              : []),
           ]
         : undefined,
     },
@@ -65,8 +74,15 @@ export default function ProjectDetail() {
   return (
     <DesignShell>
       <p className="dz-eyebrow">[{work.status}] {work.tag}</p>
-      <h1 className="dz-head dz-h1 mt-4">{work.name}</h1>
-      <p className="mt-6 max-w-3xl dz-muted text-lg leading-relaxed">{work.summary}</p>
+      <h1 className="dz-head dz-h1 mt-4">{work.h1 ?? work.name}</h1>
+      {work.tldr ? (
+        <div className="dz-card mt-8 p-6 max-w-3xl">
+          <p className="dz-eyebrow">TL;DR</p>
+          <p className="mt-3 text-lg leading-relaxed">{work.tldr}</p>
+        </div>
+      ) : (
+        <p className="mt-6 max-w-3xl dz-muted text-lg leading-relaxed">{work.summary}</p>
+      )}
       <p className="mt-5 dz-muted text-sm">{work.stack.join(' · ')}</p>
       <p className="mt-5 flex flex-wrap gap-3 text-sm">
         {work.live && <a className="dz-btn" href={work.live} target="_blank" rel="noopener noreferrer">Live ↗</a>}
@@ -93,6 +109,20 @@ export default function ProjectDetail() {
         </section>
       )}
 
+      {work.faq && (
+        <section className="mt-16" aria-labelledby="faq">
+          <h2 id="faq" className="dz-eyebrow">Questions</h2>
+          <dl className="mt-5 space-y-6 max-w-3xl">
+            {work.faq.map((f) => (
+              <div key={f.q}>
+                <dt className="dz-head text-xl">{f.q}</dt>
+                <dd className="mt-2 dz-muted leading-relaxed">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {related.length > 0 && (
         <section className="mt-16">
           <h2 className="dz-eyebrow">Write-ups</h2>
@@ -106,7 +136,7 @@ export default function ProjectDetail() {
 
       <nav aria-label="More work" className="mt-20 border-t dz-line pt-6 flex justify-between gap-6 text-sm">
         <Link className="dz-link" to="/projects">← All work</Link>
-        <Link className="dz-link" to={next.href}>Next: {next.name} →</Link>
+        <Link className="dz-link" to={next.href}>Next: {next.anchor ?? next.name} →</Link>
       </nav>
     </DesignShell>
   )
