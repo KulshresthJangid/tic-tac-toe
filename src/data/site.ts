@@ -40,6 +40,13 @@ export interface Work {
   href: string
   live?: string
   github?: string
+  /** Search-intent title (under 60 chars), meta description (under 155), H1, link anchor, TL;DR and FAQ. */
+  seoTitle?: string
+  seoDesc?: string
+  h1?: string
+  anchor?: string
+  tldr?: string
+  faq?: { q: string; a: string }[]
 }
 
 const byId = (id: string) => projects.find((p) => p.id === id)!
@@ -125,6 +132,50 @@ export const works: Work[] = [
     href: '/about',
   },
 ]
+
+// Search-intent copy for the case studies Search Console shows impressions for. Facts come from projects.ts.
+const SEO: Record<string, Partial<Work>> = {
+  'microservices-migration': {
+    seoTitle: 'Monolith to Microservices Migration Case Study',
+    seoDesc: 'A monolith to microservices migration case study: event storming, 6 bounded contexts, strangler fig cutover, Kafka sagas, MTTR down 28%.',
+    h1: 'Monolith to microservices migration: a case study',
+    anchor: 'Monolith to microservices migration case study',
+    tldr: 'I led a monolith to microservices migration at Rampwin. Event storming produced 6 bounded contexts before any code moved. Services were extracted with the strangler fig pattern behind feature flags, talk over Kafka, and use sagas for cross-service transactions. MTTR dropped 28% because a failure now stays inside one domain.',
+    faq: [
+      { q: 'How do you start a monolith to microservices migration?', a: 'Agree the domain boundaries first. I ran event storming to find 6 bounded contexts and defined the service contracts before extracting any code.' },
+      { q: 'How was the cutover done without downtime?', a: 'With the strangler fig pattern: new services took traffic through feature-flag routing at the Nginx layer while the monolith stayed live until each consumer was verified.' },
+      { q: 'How are transactions handled across services?', a: 'Distributed sagas with compensating actions replaced the monolith’s single database transaction for checkout and order flows, with idempotent retries.' },
+      { q: 'What changed after the migration?', a: 'Mean time to recovery dropped 28%, and a failure in one domain can no longer cascade into unrelated ones.' },
+    ],
+  },
+  'cicd-automation': {
+    seoTitle: 'CI/CD Case Study: Canary Deploys and Auto-Rollback',
+    seoDesc: 'A CI/CD case study: canary releases, Prometheus burn-rate rollback in under 60 seconds and Pact contract tests. Deployment failures down 30%.',
+    h1: 'CI/CD case study: canary deploys with automatic rollback',
+    anchor: 'CI/CD case study: canary deploys and auto-rollback',
+    tldr: 'I redesigned a deployment pipeline at Equinix around canary releases (5% to 25% to 100%) with gates on live error rate and p99 latency. A Prometheus burn-rate alert triggers a Kubernetes rollout undo in under 60 seconds, and Pact contract tests block breaking API changes in CI. Deployment failure rate fell 30%.',
+    faq: [
+      { q: 'What does the CI/CD pipeline do?', a: 'Build, test, scan and deploy from a Jenkins shared library, then a canary release that ramps 5% to 25% to 100% with hold gates at each step.' },
+      { q: 'How does automatic rollback work?', a: 'A Prometheus alert on the canary’s error-budget burn rate calls a webhook that runs a Kubernetes rollout undo. Rollback went from about 12 minutes by hand to under 60 seconds.' },
+      { q: 'How are breaking API changes caught?', a: 'Pact contract tests run on every commit for both provider and consumer, so a breaking change blocks the merge before staging.' },
+    ],
+  },
+  'slo-observability': {
+    seoTitle: 'SLO Observability Case Study: Burn-Rate Alerting',
+    seoDesc: 'An SLO observability case study: SLO definitions, multi-window burn-rate alerts, per-service error budgets and runbooks for on-call.',
+    h1: 'SLO observability: burn-rate alerting in practice',
+    anchor: 'SLO burn-rate alerting case study',
+  },
+  'api-performance': {
+    seoTitle: 'API Performance Case Study: p99 Latency Down 40%',
+    seoDesc: 'An API performance case study: N+1 query removal, composite indexes and Redis cache redesign. p99 database latency down 40%, cache hits 54% to 87%.',
+    h1: 'API performance case study: cutting p99 latency',
+    anchor: 'API performance and p99 latency case study',
+  },
+  'sso-platform': { anchor: 'Vault SSO: multi-tenant OAuth2 and JWT' },
+  'social-saas': { anchor: 'Kaizex: multi-tenant chatbot and automation platform' },
+}
+works.forEach((w) => Object.assign(w, SEO[w.id] ?? {}))
 
 export const CATS: ('ALL' | Cat)[] = ['ALL', 'BACKEND', 'PLATFORM', 'AUTH', 'TOOLS']
 
