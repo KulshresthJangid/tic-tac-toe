@@ -39,10 +39,10 @@ export default function V2Metrics() {
           <span aria-hidden="true" className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[24vw] leading-none text-white/[0.035] select-none" style={serif}>
             Kulshresth
           </span>
-          <p className="absolute top-6 left-6 sm:left-10 text-[11px] tracking-[0.3em] uppercase text-white/60">{SITE.name}</p>
+          <h1 className="absolute top-6 left-6 sm:left-10 text-[11px] tracking-[0.3em] uppercase text-white/60 font-normal">{SITE.name} · {SITE.role}</h1>
           <div className="relative w-full max-w-[420px] rounded-t-[220px] rounded-b-3xl px-8 pt-24 pb-14 text-center z-10" style={{ background: 'linear-gradient(#2F5E9E, #1B3A66)' }}>
             <p className="text-[11px] tracking-[0.3em] uppercase text-white/75">{SITE.role}, {SITE.employer}</p>
-            <h1 className="mt-4 text-5xl sm:text-6xl leading-[1.02]" style={serif}>Reliability, measured.</h1>
+            <h2 className="mt-4 text-5xl sm:text-6xl leading-[1.02]" style={serif}>Reliability, measured.</h2>
             <p className="mt-5 text-sm text-white/80 leading-relaxed">{SITE.positioning}</p>
             <p className="mt-6 text-3xl text-white/90 -rotate-3" style={{ ...serif, fontStyle: 'italic' }}>Kulshresth</p>
           </div>

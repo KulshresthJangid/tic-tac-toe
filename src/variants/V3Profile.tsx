@@ -21,11 +21,14 @@ export default function V3Profile() {
       <main className="max-w-6xl mx-auto px-5 py-14 sm:py-20">
         <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-14 items-start">
           <div>
-            <div className="w-16 h-16 rounded-2xl bg-[#F26B21] grid place-items-center text-white text-3xl font-semibold" aria-hidden="true">K</div>
-            <h1 className="mt-7 text-4xl sm:text-5xl xl:text-6xl font-medium tracking-tight leading-[1.05]">
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 rounded-2xl bg-[#F26B21] grid place-items-center text-white text-3xl font-semibold" aria-hidden="true">K</div>
+              <h1 className="text-base font-medium leading-tight">{SITE.name} <span className="sr-only">· </span><span className="block text-sm font-normal text-black/50">{SITE.role}</span></h1>
+            </div>
+            <h2 className="mt-7 text-4xl sm:text-5xl xl:text-6xl font-medium tracking-tight leading-[1.05]">
               Hi, I&apos;m {SITE.first}, a {SITE.role.toLowerCase()} at {SITE.employer}.{' '}
               <span className="text-black/40">I build and run backend systems: microservices, event pipelines and auth.</span>
-            </h1>
+            </h2>
             <p className="mt-6 max-w-xl text-black/60 leading-relaxed">
               {SITE.years} years of backend work. I like knowing how a system behaves when it is under load, and I run my own server at home to keep that knowledge honest.
             </p>

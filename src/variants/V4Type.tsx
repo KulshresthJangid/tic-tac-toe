@@ -43,16 +43,16 @@ export default function V4Type() {
           <Grid />
           <div aria-hidden="true" className="absolute left-[-10%] right-[-10%] bottom-[14%] h-[60%] rounded-[50%] border-t-2 border-[#FF7A1A]" style={{ boxShadow: '0 -10px 40px rgba(255,122,26,0.45)' }} />
           <header className="absolute top-0 inset-x-0 z-20 flex items-center justify-between gap-4 px-5 sm:px-8 py-5 text-[11px] uppercase tracking-widest">
-            <span className="hidden sm:block text-white/60 max-w-[10rem] leading-snug">{SITE.name}<br />{SITE.role}</span>
+            <h1 className="text-white/60 max-w-[10rem] leading-snug font-normal">{SITE.name} <span className="sr-only">· </span><span className="block">{SITE.role}</span></h1>
             <a href={SITE.links.email} className="text-white/80 hover:text-white">Get in touch</a>
             <span className="flex items-center gap-3">
               <span className="text-white/50">EN</span>
               <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" className="border border-white/40 px-3 py-1.5 hover:bg-white hover:text-black transition-colors">Menu</button>
             </span>
           </header>
-          <h1 className="relative z-10 h-full flex flex-col justify-center items-center text-center font-black leading-[0.82] tracking-tighter uppercase text-[clamp(3.2rem,17vw,15rem)]">
+          <h2 className="relative z-10 h-full flex flex-col justify-center items-center text-center font-black leading-[0.82] tracking-tighter uppercase text-[clamp(3.2rem,17vw,15rem)]">
             {lines.map((l) => <span key={l} className="block">{l}</span>)}
-          </h1>
+          </h2>
           <div className="absolute bottom-6 inset-x-5 sm:inset-x-8 z-20 border-t border-white/30 pt-3 grid grid-cols-3 text-[10px] sm:text-[11px] uppercase tracking-widest text-white/75">
             <span>Distributed Systems</span>
             <span className="text-center">Platform &amp; Auth</span>

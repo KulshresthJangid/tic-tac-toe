@@ -99,8 +99,11 @@ export default function V1Axon() {
       <main className="relative z-10 grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-x-16 gap-y-16 px-6 sm:px-10 py-8 max-w-[1500px] mx-auto">
         <section>
           <header className="mb-10">
-            <p className="tracking-[0.2em] text-white">{SITE.name.toUpperCase()}</p>
-            <p className="text-white/50 tracking-[0.2em]">SOFTWARE ENGINEER</p>
+            <h1 className="tracking-[0.2em] text-white uppercase font-normal">
+              {SITE.name}
+              <span className="sr-only"> · </span>
+              <span className="block text-white/50">{SITE.role}</span>
+            </h1>
           </header>
           <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter projects">
             {CATS.map((c) => (
@@ -116,10 +119,10 @@ export default function V1Axon() {
               </button>
             ))}
           </div>
-          <h1 className="font-sans font-light uppercase tracking-tight text-4xl sm:text-6xl lg:text-7xl leading-[0.95] mb-12 text-white">
+          <h2 className="font-sans font-light uppercase tracking-tight text-4xl sm:text-6xl lg:text-7xl leading-[0.95] mb-12 text-white">
             Systems I built.<br />
             <span className="text-white/45">How they run.</span>
-          </h1>
+          </h2>
           <ul className="border-t border-white/15">
             {list.map((w, i) => (
               <li key={w.id} className="border-b border-white/15">
