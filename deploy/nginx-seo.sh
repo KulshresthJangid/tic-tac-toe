@@ -18,14 +18,14 @@
 #
 #   6. Kaizex product UI: noindex header, and a real 404 for /kaizex/<unknown-brand>/ (it answers 200 for any slug).
 #   5. Restricts the two catch-all brand-slug regexes (`^/<any-slug>$` and `^/<any-slug>/(.*)$`,
-#      which 301 to /kaizex/<slug>/...) to BRAND_SLUGS (default "zoralis"), so unknown paths such as
-#      /zzz-random fall through to the real 404. Override: BRAND_SLUGS="zoralis|acme" ./nginx-seo.sh
+#      which 301 to /kaizex/<slug>/...) to BRAND_SLUGS (default "z|sensei|w", the prod brands in sso_db.brands; "zoralis" is local-dev only), so unknown paths such as
+#      /zzz-random fall through to the real 404. Override: BRAND_SLUGS="z|sensei|w|acme" ./nginx-seo.sh
 set -euo pipefail
 
 CONF=/etc/nginx/conf.d/services.conf
 # Real tenant brand slugs that keep the /<brand> -> /kaizex/<brand>/ shorthand. Pipe-separated.
 # Anything else at the top level is no longer redirected into Kaizex and gets a real 404.
-BRAND_SLUGS="${BRAND_SLUGS:-zoralis}"
+BRAND_SLUGS="${BRAND_SLUGS:-z|sensei|w}"
 [[ "$BRAND_SLUGS" =~ ^[a-z0-9_|-]+$ ]] || { echo "BRAND_SLUGS must match [a-z0-9_|-]+"; exit 1; }
 DEST=/var/www/tic-tac-toe
 MARK_BEGIN='# ===== SEO ROUTES (managed by deploy/nginx-seo.sh) ====='
