@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { SITE, works } from '../data/site'
+import { posts } from '../data/posts'
 
 /** Plain crawlable links and a short bio. The designs themselves use buttons, so without this a crawler sees no other page. */
 export default function SiteFooter() {
   return (
     <footer className="variant-root bg-[#070707] text-white/70 text-sm border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-6 py-12 grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="max-w-6xl mx-auto px-6 py-12 grid gap-10 md:grid-cols-[1.3fr_0.8fr_1fr_1fr]">
         <div>
           <p className="text-white text-lg">{SITE.name}</p>
           <p className="mt-3 leading-relaxed max-w-md">
@@ -25,6 +26,14 @@ export default function SiteFooter() {
           <ul className="space-y-2">
             {works.filter((w) => w.anchor).map((w) => (
               <li key={w.id}><Link className="hover:text-white" to={w.href}>{w.anchor}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Notes">
+          <p className="text-white/40 text-xs uppercase tracking-widest mb-3">Notes</p>
+          <ul className="space-y-2">
+            {posts.map((p) => (
+              <li key={p.slug}><Link className="hover:text-white" to={`/blog/${p.slug}`}>{p.title}</Link></li>
             ))}
           </ul>
         </nav>

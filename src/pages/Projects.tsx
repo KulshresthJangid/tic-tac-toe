@@ -2,11 +2,12 @@ import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
 import DesignShell from '../design/DesignShell'
 import { works } from '../data/site'
+import { posts } from '../data/posts'
 
 export default function Projects() {
   usePageMeta(
     'Work and Case Studies | Kulshresth Jangid',
-    'Systems Kulshresth Jangid built or ran: Kaizex, Vault SSO, a webhook proxy, API performance, canary deploys, SLO observability and a homelab.',
+    'Systems Kulshresth Jangid built or ran: Kaizex, Vault SSO, LeadGen Pro, a webhook proxy, API performance, canary deploys, SLO observability and a homelab.',
     {
       canonical: 'https://buildwithkulshresth.com/projects',
       breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Work', path: '/projects' }],
@@ -33,6 +34,15 @@ export default function Projects() {
               </span>
               <span className="dz-muted text-[11px] uppercase tracking-widest">{w.tag}</span>
             </Link>
+          </li>
+        ))}
+      </ul>
+      <h2 className="dz-head text-2xl sm:text-3xl mt-16">Notes behind the case studies</h2>
+      <ul className="mt-6 border-t dz-line">
+        {posts.map((p) => (
+          <li key={p.slug} className="border-b dz-line py-5">
+            <Link to={`/blog/${p.slug}`} className="dz-link text-lg">{p.title}</Link>
+            <span className="block mt-1 dz-muted max-w-2xl">{p.excerpt}</span>
           </li>
         ))}
       </ul>
