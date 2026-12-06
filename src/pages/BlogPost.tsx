@@ -33,6 +33,14 @@ function Block({ block }: { block: PostBlock }) {
           {block.items.map((item) => <li key={item}><Inline text={item} /></li>)}
         </ul>
       )
+    case 'sources':
+      return (
+        <ul className="list-disc pl-6 space-y-2 dz-muted leading-relaxed">
+          {block.items.map((it) => (
+            <li key={it.url}><a className="dz-link" href={it.url} target="_blank" rel="noopener noreferrer">{it.label}</a></li>
+          ))}
+        </ul>
+      )
     case 'code':
       return (
         <pre className="dz-card overflow-x-auto p-4 text-xs leading-relaxed">
