@@ -1,13 +1,15 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { VARIANTS, getDesign } from './pick'
-import V1Axon from './V1Axon'
-import V2Metrics from './V2Metrics'
-import V3Profile from './V3Profile'
-import V4Type from './V4Type'
-import V5Tunnel from './V5Tunnel'
 import SiteFooter from './SiteFooter'
 
-const MAP = { 1: V1Axon, 2: V2Metrics, 3: V3Profile, 4: V4Type, 5: V5Tunnel } as const
+// One design per visit, so load only the chosen one. Mobile visitors were downloading all five.
+const MAP = {
+  1: lazy(() => import('./V1Axon')),
+  2: lazy(() => import('./V2Metrics')),
+  3: lazy(() => import('./V3Profile')),
+  4: lazy(() => import('./V4Type')),
+  5: lazy(() => import('./V5Tunnel')),
+} as const
 const LOADER_MS = 1700
 
 /** Full-screen "crafting" loader. The chosen design renders underneath, so it is ready when the loader lifts. */
@@ -66,8 +68,10 @@ export default function RandomHome() {
   const V = MAP[n]
   return (
     <>
-      <V />
-      <SiteFooter />
+      <Suspense fallback={<div className="min-h-screen bg-[#070707]" />}>
+        <V />
+        <SiteFooter />
+      </Suspense>
       {loading && <Loader onDone={() => setLoading(false)} />}
     </>
   )

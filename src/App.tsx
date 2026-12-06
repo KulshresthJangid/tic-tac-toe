@@ -3,11 +3,6 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import MainLayout from './layouts/MainLayout'
 import RandomHome from './variants/RandomHome'
-import V1Axon from './variants/V1Axon'
-import V2Metrics from './variants/V2Metrics'
-import V3Profile from './variants/V3Profile'
-import V4Type from './variants/V4Type'
-import V5Tunnel from './variants/V5Tunnel'
 import Projects from './pages/Projects'
 import ProjectDetail from './pages/ProjectDetail'
 import About from './pages/About'
@@ -20,6 +15,11 @@ import NotFound from './pages/NotFound'
 
 // Private pages carry ~340 KB of source (curricula, plans). Splitting them out
 // keeps the public bundle small, which is what a first-time visitor downloads.
+const V1Axon = lazy(() => import('./variants/V1Axon'))
+const V2Metrics = lazy(() => import('./variants/V2Metrics'))
+const V3Profile = lazy(() => import('./variants/V3Profile'))
+const V4Type = lazy(() => import('./variants/V4Type'))
+const V5Tunnel = lazy(() => import('./variants/V5Tunnel'))
 const DSA = lazy(() => import('./pages/DSA'))
 const DSAv2 = lazy(() => import('./pages/DSAv2'))
 const DSAv3 = lazy(() => import('./pages/DSAv3'))
