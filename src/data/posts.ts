@@ -9,6 +9,7 @@ export type PostBlock =
   | { t: 'p'; text: string }
   | { t: 'ul'; items: string[] }
   | { t: 'code'; lang: string; code: string }
+  | { t: 'sources'; items: { label: string; url: string }[] }
 
 export interface Post {
   slug: string
@@ -27,6 +28,84 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  {
+    slug: 'did-ai-break-rsa-2048',
+    title: 'Did AI Break RSA-2048? What Actually Happened',
+    description:
+      'No, AI has not broken RSA-2048. What the late-November rumor claimed, what AI really did (RSA-896), and what to check in your own stack.',
+    h1: 'Did AI break RSA-2048? What the rumor claimed and what is actually verified',
+    excerpt:
+      'A viral claim said an AI lab had cracked RSA-2048. Nothing verifiable backs it. Here is what was really shown, and what to check if you run auth or TLS.',
+    datePublished: '2026-12-07',
+    dateModified: '2026-12-07',
+    tags: ['Cryptography', 'RSA', 'Security', 'Post-quantum'],
+    projectId: 'sso-platform',
+    body: [
+      {
+        t: 'p',
+        text: 'Short answer: no. As of 7 December 2026 there is no published evidence that AI has broken RSA-2048, the key size behind most TLS certificates and a lot of JWT signing. In late November a post on X claimed a frontier AI lab had done it, and a few well-known names repeated that they had heard something similar. No paper, no code and no pair of prime factors came with it. I build and run auth systems, so I read the claim, then read what was actually published. This is the checked version.',
+      },
+      { t: 'h2', text: 'What was claimed' },
+      {
+        t: 'p',
+        text: 'The rumor said an AI lab had a breakthrough that broke RSA-2048. The test for a claim like this is simple: RSA-2048 is a public number, so a real break comes with its two prime factors, and anyone can multiply them back and check. Nobody has produced them. Until someone does, treat it as a rumor.',
+      },
+      { t: 'h2', text: 'What AI did achieve: RSA-896' },
+      {
+        t: 'p',
+        text: 'The nearest real news is a factoring record. In September 2026 the public record moved from 862 bits (RSA-260, reported on 3 September, with AI coding agents helping run the work) to 896 bits (RSA-896, reported on 19 September, with help from an AI model). Both used the general number field sieve, a classical algorithm from the 1990s. No quantum computer was involved. Reports say AI helped with the engineering, such as porting older factoring software to GPUs and tuning parameters. I found no source claiming AI discovered new mathematics.',
+      },
+      {
+        t: 'p',
+        text: 'The size of the gap matters. RSA-896 is 896 bits. RSA-2048 is 1,152 bits larger. Factoring cost for the number field sieve grows much faster than the bit length, so a record at 896 bits says very little about 2048. The person behind RSA-896 is reported to have said it does not affect the security of deployed RSA-2048 keys.',
+      },
+      { t: 'h2', text: 'What the other headlines were about' },
+      {
+        t: 'ul',
+        items: [
+          'Anthropic published papers on 30 November about the lattice problems behind the new post-quantum standards (ML-KEM and ML-DSA). That is the replacement for RSA, not RSA. Independent reviewers described the results as far short of breaking those standards.',
+          'Google DeepMind is reported to have found two narrow attacks on legacy 1024-bit RSA, one for signature forgery and one for factoring many keys in a batch. Neither is a general break of RSA, and I could not check this against a Google source.',
+          'US agencies (the NSA, CISA and the national cyber director) are reported to have said recent AI-related findings do not present an immediate and widespread threat.',
+        ],
+      },
+      { t: 'h2', text: 'What is still a real risk' },
+      {
+        t: 'p',
+        text: 'The long-term risk is a quantum computer large enough to run Shor\'s algorithm, which would break RSA and elliptic-curve keys outright. That machine does not exist yet. The reason to act now is the "harvest now, decrypt later" problem: traffic recorded today could be decrypted in the future. That is why browsers and major vendors are already shipping hybrid post-quantum key exchange. It is also why the useful response to a scare like this is preparation, not panic.',
+      },
+      { t: 'h2', text: 'What to check in your own stack' },
+      {
+        t: 'ul',
+        items: [
+          'Key sizes: no RSA keys under 2048 bits anywhere, including old internal services, VPNs and signing keys. The 1024-bit ones are the ones to find.',
+          'Inventory: list where RSA is used (TLS certificates, JWT signing such as RS256, SSH keys, code signing, backups). You cannot migrate what you have not listed.',
+          'Crypto agility: can you change an algorithm or key size by changing configuration, or is it hardcoded in ten places? For a JWT issuer, check that verifiers read the `alg` and key id from your own configuration, not from the token.',
+          'Rotation: do you have a tested process to rotate signing keys and publish the new key set? Run it once on purpose before you need it.',
+          'Post-quantum: turn on hybrid key exchange where your TLS terminator or CDN already offers it, and plan to move long-lived secrets to the new standards over time.',
+        ],
+      },
+      { t: 'h2', text: 'How to read the next scare' },
+      {
+        t: 'p',
+        text: 'Ask for the factors, the paper or the code. Check whether the claim is about RSA itself or about a related problem such as lattices or one narrow key size. Look for the same facts in more than one independent source. A record at 896 bits, a paper about lattices and a rumor about 2048 bits are three different things, and the headlines blurred them together.',
+      },
+      {
+        t: 'p',
+        text: 'Sources here are news and analysis coverage, several of them secondary, and some details differ between them. Where I could not confirm a detail I have written "reported". I will update this post if a verifiable break is published.',
+      },
+      { t: 'h2', text: 'Sources' },
+      {
+        t: 'sources',
+        items: [
+          { label: 'Nature: Has AI just cracked Internet encryption? Rumoured bombshell stuns scientists', url: 'https://www.nature.com/articles/d41586-026-03875-6' },
+          { label: 'Crypto Briefing: RSA-896 factored with AI assistance', url: 'https://cryptobriefing.com/rsa-896-factored-ai-assistance-public-record/' },
+          { label: 'Slyder Consulting: Did AI just break encryption?', url: 'https://www.slyderconsultinggroup.com/knowledge/did-ai-break-encryption-rsa-question' },
+          { label: 'Hackernoon: Did AI break RSA-2048? Ask for the factors', url: 'https://hackernoon.com/did-ai-break-rsa-2048-ask-for-the-factors' },
+          { label: 'DEV Community: Did AI break RSA? What we know so far', url: 'https://dev.to/passwork_team_fd7bbec6480/did-ai-break-rsa-what-we-know-so-far-and-what-to-check-in-your-stack-dfn' },
+        ],
+      },
+    ],
+  },
   {
     slug: 'receive-stripe-whatsapp-webhooks-locally-without-ngrok',
     title: 'Receive Stripe & WhatsApp Webhooks Locally, No VPN',
