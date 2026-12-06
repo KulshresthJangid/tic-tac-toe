@@ -117,6 +117,12 @@ export const works: Work[] = [
     runs: 'Employer system.',
     result: '[RESULT: add verified outcome]',
   }),
+  fromProject('leadgen-pro', 'LeadGen Pro (Drip)', 'SCRAPING / LOCAL LLM / NODE', 'TOOLS', {
+    problem: 'Finding and qualifying B2B leads by hand is slow, and hosted AI enrichment charges for every lead.',
+    built: 'A scraper over GitHub, GitLab, Hacker News and Google search, SHA-256 and fuzzy-match deduplication, and a two-pass local Mistral 7B pipeline (Ollama) that scores leads hot, warm or cold and drafts outreach.',
+    runs: 'Self-hosted: a Node.js and Express API with a React dashboard, behind nginx and PM2.',
+    result: 'Live as Drip. Daily quota runs, a JWT-authenticated REST API and CSV export, with no per-lead AI cost.',
+  }),
   {
     id: 'homelab',
     name: 'Homelab',
@@ -135,6 +141,31 @@ export const works: Work[] = [
 
 // Search-intent copy for the case studies Search Console shows impressions for. Facts come from projects.ts.
 const SEO: Record<string, Partial<Work>> = {
+  'leadgen-pro': {
+    seoTitle: 'LeadGen Pro: Self-Hosted B2B Lead Generation Tool',
+    seoDesc: 'LeadGen Pro (Drip) scrapes GitHub, GitLab and Hacker News, dedupes leads and scores them with a local Mistral 7B model. No per-lead AI cost.',
+    h1: 'LeadGen Pro: a self-hosted B2B lead generation tool',
+    anchor: 'LeadGen Pro (Drip): self-hosted lead generation',
+    tldr: 'LeadGen Pro, running as Drip, is a self-hosted B2B lead generation tool I built. It scrapes GitHub, GitLab, Hacker News and Google search, removes duplicate contacts, then a local Mistral 7B model (via Ollama) scores each lead hot, warm or cold and drafts outreach, so there is no per-lead AI cost.',
+    faq: [
+      { q: 'What is LeadGen Pro?', a: 'A self-hosted B2B lead generation tool. It scrapes public sources, deduplicates contacts and uses a local AI model to qualify, score and write outreach for each lead.' },
+      { q: 'Does Drip have an API?', a: 'Yes. Drip has a JWT-authenticated REST API with rate limiting, used by its dashboard for lead management, scraping control and AI enrichment.' },
+      { q: 'Does it cost anything per lead?', a: 'There is no per-lead AI cost. Mistral 7B runs locally through Ollama, so volume is limited by hardware and scraping rate limits, not by an API bill.' },
+      { q: 'How are duplicate leads handled?', a: 'Exact matches use a SHA-256 email fingerprint, and near matches use Levenshtein fuzzy matching on name and domain. Deduplication runs before AI enrichment.' },
+    ],
+  },
+  'session-logger': {
+    seoTitle: 'Session Logger: Time Tracker with Billing and Reports',
+    seoDesc: 'Session Logger is a self-hosted time tracker: one-click sessions, automatic billing calculation and monthly exports. React, Express and Postgres.',
+    h1: 'Session Logger: a self-hosted time tracker',
+    anchor: 'Session Logger: self-hosted time tracker',
+  },
+  'social-saas': {
+    seoTitle: 'Kaizex: Multi-Tenant SaaS Platform Case Study',
+    seoDesc: 'Kaizex case study: a multi-tenant Spring Boot and Next.js platform with a visual automation builder, WhatsApp and website chat, and RBAC.',
+    h1: 'Kaizex: a multi-tenant SaaS platform case study',
+    anchor: 'Kaizex: multi-tenant chatbot and automation platform',
+  },
   'microservices-migration': {
     seoTitle: 'Monolith to Microservices Migration Case Study',
     seoDesc: 'A monolith to microservices migration case study: event storming, 6 bounded contexts, strangler fig cutover, Kafka sagas, MTTR down 28%.',
@@ -173,7 +204,6 @@ const SEO: Record<string, Partial<Work>> = {
     anchor: 'API performance and p99 latency case study',
   },
   'sso-platform': { anchor: 'Vault SSO: multi-tenant OAuth2 and JWT' },
-  'social-saas': { anchor: 'Kaizex: multi-tenant chatbot and automation platform' },
 }
 works.forEach((w) => Object.assign(w, SEO[w.id] ?? {}))
 
