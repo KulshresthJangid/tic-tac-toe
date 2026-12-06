@@ -29,10 +29,10 @@ export interface Post {
 export const posts: Post[] = [
   {
     slug: 'receive-stripe-whatsapp-webhooks-locally-without-ngrok',
-    title: 'Local Stripe & WhatsApp Webhooks Without ngrok',
+    title: 'Receive Stripe & WhatsApp Webhooks Locally, No VPN',
     description:
-      'How a webhook relay verifies Stripe and Meta payloads, logs every event and replays it to localhost, so you never expose your dev machine.',
-    h1: 'Receiving Stripe and WhatsApp webhooks locally without exposing your machine',
+      'Test production webhooks locally without a VPN or ngrok: a relay that verifies Stripe and Meta signatures, stores payloads and replays them to localhost.',
+    h1: 'Receiving Stripe and WhatsApp webhooks locally without a VPN or tunnel',
     excerpt:
       'Tunnels work until they do not. Here is the relay design I use instead: verify at the edge, store every payload, replay on demand.',
     datePublished: '2026-11-21',
@@ -42,7 +42,7 @@ export const posts: Post[] = [
     body: [
       {
         t: 'p',
-        text: 'Integrating Stripe or WhatsApp means receiving live event notifications while you build. The usual answer is a tunnel such as ngrok or an SSH forward, which gives the public internet a direct path to a port on your laptop. It also leaves you re-triggering the same event from the vendor dashboard every time your handler throws. I built a small relay to remove both problems, and this post walks through how it works.',
+        text: 'Integrating Stripe or WhatsApp means receiving live event notifications while you build. The usual answer is a tunnel such as ngrok or an SSH forward, which gives the public internet a direct path to a port on your laptop. It also leaves you re-triggering the same event from the vendor dashboard every time your handler throws. I built a small relay to remove both problems, and this post walks through how it works. It lets you receive production webhooks locally without a VPN, a tunnel or an open port on your machine.',
       },
       { t: 'h2', text: 'Why a tunnel is the wrong default' },
       {
@@ -131,9 +131,9 @@ export function verifyStripeSignature(
   },
   {
     slug: 'multi-window-burn-rate-alerting-slo',
-    title: 'Multi-Window Burn-Rate Alerting for SLOs (with Rules)',
+    title: 'SLO Burn Rate Alerting: Multi-Window Prometheus Rules',
     description:
-      'Replace noisy CPU and error-rate alerts with SLO burn-rate alerting. Error budget math, Prometheus rules and the thresholds from the Google SRE Workbook.',
+      'SLO burn rate alerting explained: error budget math, multi-window Prometheus rules and the Google SRE Workbook thresholds that replace noisy alerts.',
     h1: 'Multi-window burn-rate alerting: from noisy alerts to error budgets',
     excerpt:
       'Most pages come from symptoms. Burn-rate alerting pages you only when the SLO is genuinely at risk.',
