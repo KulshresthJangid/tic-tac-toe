@@ -29,6 +29,111 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: 'exchange-zero-day-cve-2026-145693',
+    title: 'Exchange Zero-Day CVE-2026-145693: What to Do Now',
+    description:
+      'Exchange Server SE zero-day CVE-2026-145693 is exploited and has no patch yet. Who is affected, how the attack works and the mitigation steps.',
+    h1: 'Exchange Server zero-day CVE-2026-145693: what it is and what to do before the patch',
+    excerpt:
+      'Microsoft says an Outlook Web Access flaw is being exploited and there is no fix yet. The mitigation exists today, and it has side effects.',
+    datePublished: '2026-12-08',
+    dateModified: '2026-12-08',
+    tags: ['Security', 'Exchange', 'Zero-day', 'Incident response'],
+    projectId: 'sso-platform',
+    body: [
+      {
+        t: 'p',
+        text: 'On 6 December 2026 Microsoft disclosed CVE-2026-145693, a cross-site scripting flaw in Outlook Web Access (OWA) on Exchange Server Subscription Edition. Microsoft says exploitation has been detected and that a security update will come later, with no date given. This note is a summary for admins and engineers. It is based on Microsoft\'s Exchange Team advisory, with details from news coverage marked as reported. The situation may change, so check Microsoft\'s advisory before you act.',
+      },
+      { t: 'h2', text: 'Who is affected' },
+      {
+        t: 'ul',
+        items: [
+          'Exchange Server Subscription Edition (SE), at any update level.',
+          'Exchange Online is not affected.',
+          'Exchange 2016 and 2019 are out of support. Microsoft says they should be considered permanently vulnerable to this class of issue and will get no fix.',
+        ],
+      },
+      { t: 'h2', text: 'How the attack works' },
+      {
+        t: 'p',
+        text: 'An attacker sends a specially crafted email to a user. If the user opens it in OWA and certain interaction conditions are met, arbitrary JavaScript runs in the browser in the context of that session. Microsoft does not say what those conditions are. Reports say the attacker does not need an account on the server, and that the script can read the victim\'s mail or send mail as them. News coverage reports that Gregory Lesnewich of Proofpoint found the flaw, and that it scores CVSS 9.3. I could not read Microsoft\'s own score page, so treat the number as reported. Microsoft has not named victims, sectors or regions.',
+      },
+      { t: 'h2', text: 'Mitigate now, before the patch' },
+      {
+        t: 'p',
+        text: 'Microsoft is re-using the mitigation it shipped for CVE-2026-42897, an earlier OWA zero-day from May 2026. If that mitigation is already applied on a server, the server is covered for this flaw too. There are two ways to apply it.',
+      },
+      {
+        t: 'ul',
+        items: [
+          'Recommended: the Exchange Emergency Mitigation (EM) service. It applies the mitigation automatically on SE servers running the June 2026 update or later, and it is on by default.',
+          'If you cannot use the EM service: run the Exchange On-premises Mitigation Tool (EOMT) from Microsoft. Note that the command still names the older CVE, because the mitigation is the same one.',
+          'Afterwards, run Microsoft\'s Exchange Health Checker to confirm the mitigation is actually applied.',
+        ],
+      },
+      {
+        t: 'code',
+        lang: 'powershell',
+        code: `# Run in the Exchange Management Shell, from the folder where EOMT.ps1 was saved.
+# The CVE name below is correct: it is the same mitigation as the May 2026 flaw.
+.\\EOMT.ps1 -CVE "CVE-2026-42897"`,
+      },
+      {
+        t: 'p',
+        text: 'News coverage also reports that a mitigation an admin previously blocked is not re-applied on its own, so check each server rather than assuming. That detail is not in Microsoft\'s advisory text.',
+      },
+      { t: 'h2', text: 'What the mitigation breaks' },
+      {
+        t: 'p',
+        text: 'Microsoft lists known issues, so expect user reports after you apply it:',
+      },
+      {
+        t: 'ul',
+        items: [
+          'OWA Print Calendar stops working.',
+          'Inline images may not display.',
+          'Published calendars may return an HTTP 500 error.',
+          'The OWACalendar.Proxy health set may show unhealthy, which can trigger monitoring alerts.',
+          'It does not protect Internet Explorer or Edge in Internet Explorer mode, because those do not support Content Security Policy.',
+        ],
+      },
+      {
+        t: 'p',
+        text: 'The last point is the one to act on: if anyone still opens OWA in Internet Explorer mode, they are not protected by the mitigation.',
+      },
+      { t: 'h2', text: 'If you still run Exchange 2016 or 2019' },
+      {
+        t: 'p',
+        text: 'Microsoft will not patch these versions, so the real fix is a migration plan. Until then, this is general hardening advice rather than anything from Microsoft: limit who can reach OWA from the internet, put it behind a VPN or an access proxy where you can, and turn OWA off for mailboxes that do not need it.',
+      },
+      { t: 'h2', text: 'What I could not confirm' },
+      {
+        t: 'ul',
+        items: [
+          'The CVSS score and vector from Microsoft\'s own page (the score above is from news coverage).',
+          'Whether CISA has added the CVE to its Known Exploited Vulnerabilities catalog. No source I read said so.',
+          'When the security update will ship. Microsoft gave no date, and any date you see in articles is a guess.',
+        ],
+      },
+      {
+        t: 'p',
+        text: 'I will update this post when Microsoft releases the patch or changes the guidance.',
+      },
+      { t: 'h2', text: 'Sources' },
+      {
+        t: 'sources',
+        items: [
+          { label: 'Microsoft Exchange Team: Addressing the Exchange Server December 2026 vulnerability (CVE-2026-145693)', url: 'https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588' },
+          { label: 'The Hacker News: New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack', url: 'https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html' },
+          { label: 'Security Affairs: Microsoft warns of actively exploited Exchange Server zero-day', url: 'https://securityaffairs.com/204856/security/microsoft-warns-of-actively-exploited-exchange-server-zero-day-vulnerability.html' },
+          { label: 'SecurityWeek: Microsoft Warns of Exploited Exchange Zero-Day', url: 'https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/' },
+          { label: 'heise: Microsoft Exchange: Act now as attackers exploit zero-day flaw', url: 'https://www.heise.de/en/news/Microsoft-Exchange-Act-now-as-attackers-exploit-zero-day-flaw-11551692.html' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'did-ai-break-rsa-2048',
     title: 'Did AI Break RSA-2048? What Actually Happened',
     description:
