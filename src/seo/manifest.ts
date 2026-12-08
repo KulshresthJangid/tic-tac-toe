@@ -25,6 +25,7 @@ export const seoRoutes: SeoRoute[] = [
   { path: '/about', kind: 'page', sources: ['src/pages/About.tsx'] },
   { path: '/privacy', kind: 'page', sources: ['src/pages/Privacy.tsx'] },
   { path: '/terms', kind: 'page', sources: ['src/pages/Terms.tsx'] },
+  { path: '/tools', kind: 'page', sources: ['src/pages/Tools.tsx', 'src/data/tools.ts'] },
   { path: '/projects', kind: 'page', sources: ['src/pages/Projects.tsx', 'src/data/site.ts'] },
   ...works.map((w) => ({ path: `/projects/${w.id}`, kind: 'project' as const, lastmod: projects.find((p) => p.id === w.id)?.dateModified ?? '2026-12-02' })),
   { path: '/blog', kind: 'blog-index', lastmod: [...posts.map((p) => p.dateModified)].sort().pop() },

@@ -8,6 +8,7 @@ import ProjectDetail from './pages/ProjectDetail'
 import About from './pages/About'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
+import Tools from './pages/Tools'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -44,6 +45,7 @@ export default function App() {
               <Route path="/v5-tunnel" element={<V5Tunnel />} />
               <Route path="/v6-dots" element={<V6Dots />} />
               <Route path="/v7-folds" element={<V7Folds />} />
+              <Route path="/tools" element={<Tools />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/projects/:id" element={<ProjectDetail />} />
               <Route path="/apps" element={<Navigate to="/projects" replace />} />

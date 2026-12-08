@@ -6,6 +6,7 @@ import { themeVars } from './theme'
 
 const NAV = [
   { to: '/projects', label: 'Work' },
+  { to: '/tools', label: 'Tools' },
   { to: '/blog', label: 'Notes' },
   { to: '/about', label: 'About' },
 ]
