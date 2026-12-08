@@ -29,6 +29,123 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: 'azure-api-management-cve-2026-139934-rotate-secrets',
+    title: 'Azure APIM CVE-2026-139934: Patched, Now Rotate Secrets',
+    description:
+      'CVE-2026-139934 let unauthenticated callers run admin operations on Azure API Management Classic tiers. Microsoft fixed it, but old secrets stay valid.',
+    h1: 'Azure API Management CVE-2026-139934: the platform fix does not undo the leak',
+    excerpt:
+      'Microsoft fixed the platform on 19 November, but said the fix does not invalidate credentials that were already exposed. If you run a Classic APIM tier, rotation is your job.',
+    datePublished: '2026-12-08',
+    dateModified: '2026-12-08',
+    tags: ['Security', 'Azure', 'API Gateway', 'Secrets'],
+    projectId: 'sso-platform',
+    body: [
+      {
+        t: 'p',
+        text: 'CVE-2026-139934 is an authorization flaw in the Classic tiers of Azure API Management (APIM). Microsoft\'s advisory, as quoted by SecurityWeek, says a successful attack could let an actor "perform administrative operations, including secrets management" against an APIM service. It is rated 9.8 (CVSS 3.1), CISA added it to its Known Exploited Vulnerabilities list on 4 December, and Microsoft already fixed the platform on 19 November. The part that matters for you is the second half of Microsoft\'s statement: the fix does not invalidate credentials that were exposed before it. This note is for people who run APIM or any API gateway that holds secrets. It draws on three public write-ups, listed at the end. None of them is Microsoft\'s own page, so check the Microsoft advisory before you act.',
+      },
+      { t: 'h2', text: 'Who is affected' },
+      {
+        t: 'ul',
+        items: [
+          'Affected: the Classic tiers, which the sources list as Developer, Basic, Standard and Premium.',
+          'Not affected: the v2 tiers and the Consumption tier.',
+          'There is no patch to install. Microsoft changed the platform, so the only work left for customers is cleaning up.',
+        ],
+      },
+      { t: 'h2', text: 'Why the fix is not enough' },
+      {
+        t: 'p',
+        text: 'An APIM instance is a vault by accident. It usually holds Named Values with backend passwords, identity provider and OpenID Connect client secrets, subscription keys, and references to Azure Key Vault secrets. If someone could call administrative operations on it before 19 November, they could have read those values. Closing the hole later does not change a single one of them. A copied secret works until the system that issued it says otherwise.',
+      },
+      {
+        t: 'p',
+        text: 'Hive Security points out the consequence for logging: the gateway was the source of the credential, not the target, so the use of a stolen secret may never show up in your APIM logs. It shows up at the backend, the identity provider or Key Vault.',
+      },
+      { t: 'h2', text: 'What is confirmed' },
+      {
+        t: 'ul',
+        items: [
+          'Microsoft identified the issue on 18 November and remediated the platform on 19 November.',
+          'The CVE was assigned on 3 December, about two weeks after the fix. CISA listed it on 4 December with a 7 December deadline for US federal agencies.',
+          'Microsoft sent private notices through Azure Service Health on 21 and 24 November (tracking ID MZK9-GH0, per Hive and ThreatDefence). If you got one, you were told this before the CVE existed.',
+          'Norway\'s national security authority (NSM) said an unknown actor was looking for access tokens, secrets and Named Values in APIM. SecurityWeek reports that multiple Norwegian organizations were targeted, and the sources name Equinor and Skagerak Energi. Equinor\'s reported statement is that the attack was stopped with no sign of data theft.',
+        ],
+      },
+      { t: 'h2', text: 'What is not confirmed' },
+      {
+        t: 'ul',
+        items: [
+          'The attack path. Some analysis points at the old direct management API, but Microsoft has not published the request path or the root cause.',
+          'Who is behind it. No source attributes it to a named group.',
+          'How many customers were exposed. Not disclosed.',
+          'A public exploit. One source found none at the time of listing, but that is a snapshot.',
+          'Whether you were exposed. Microsoft\'s advice, as Hive reads it, ties exposure to instances not configured to documented security practices, while NSM suggests treating every APIM user as compromised. That gap is real, and I would plan for the cautious reading.',
+        ],
+      },
+      { t: 'h2', text: 'What to do, in order' },
+      {
+        t: 'ul',
+        items: [
+          'Check whether you have a Classic instance. The inventory command below lists the SKU of every instance in the subscription.',
+          'Look in Azure Service Health for the notice with ID MZK9-GH0. Anything you rotated after you received it does not need rotating again, according to the sources.',
+          'List every secret the gateway holds: Named Values, identity provider client secrets, subscription keys, backend credentials in policies, client certificates, and Key Vault secrets it references.',
+          'Rotate each one at the system that issued it. Microsoft\'s guide says that updating the value in APIM alone does not invalidate the old credential.',
+          'Prove the old value is dead. Call an API with the old subscription key and expect a 401 or 403. Try the old identity provider secret and expect invalid_client.',
+        ],
+      },
+      {
+        t: 'code',
+        lang: 'bash',
+        code: `# every APIM instance and its tier (Classic = Developer/Basic/Standard/Premium)
+az apim list --query "[].{name:name, rg:resourceGroup, sku:sku.name, gateway:gatewayUrl}" -o table
+
+# Named Values on one instance
+az apim nv list -g <resource-group> -n <apim-name> -o table
+
+# Key Vault: set a new value, then disable the old version
+az keyvault secret set --vault-name <vault> --name <secret> --value "<new-value>"
+az keyvault secret list-versions --vault-name <vault> --name <secret> -o table
+az keyvault secret set-attributes --vault-name <vault> --name <secret> --version <old-version> --enabled false
+
+# old key must now fail
+curl -i -H "Ocp-Apim-Subscription-Key: <old-key>" https://<gateway>/<api>`,
+      },
+      {
+        t: 'p',
+        text: 'These commands come from Hive Security\'s guide. I have not run them against a real instance, so test on a non-production one first. For subscription keys, rotate one key at a time: move consumers to the secondary, regenerate the primary, move them back, then regenerate the secondary. Regenerating both at once takes your clients down.',
+      },
+      { t: 'h2', text: 'Where to look for signs of use' },
+      {
+        t: 'ul',
+        items: [
+          'Key Vault audit logs: SecretGet calls from identities other than the APIM managed identity and your known apps, including requests for old secret versions after you rotate.',
+          'Entra ID sign-ins for app registrations whose secrets lived in APIM, from 18 November onward. Look for unfamiliar IP addresses, user agents or resources.',
+          'Backend and API logs: an old key or client ID used from new addresses, or a run of 401 responses followed by 200.',
+          'Identity provider audit logs: new client secrets, app roles, consent grants or service principals in the same window.',
+        ],
+      },
+      {
+        t: 'p',
+        text: 'One more claim, treat it as unverified: a researcher quoted by SecurityWeek says direct management API calls do not appear in the Azure Activity log, and advises setting Management API to No (Enable Management REST API) on each instance. Microsoft is not cited for that step on any page I read. It is cheap to do on a Classic instance you do not need that endpoint on, but confirm it with your own team first.',
+      },
+      { t: 'h2', text: 'The lesson I take from it' },
+      {
+        t: 'p',
+        text: 'I do not run Azure APIM, so I have nothing to rotate here. The design lesson applies to any gateway, including the nginx and OAuth setup I run. A component that stores other systems\' credentials is a high-value target, and the fix for a flaw in it is a patch plus a rotation. Rotation is only fast if you know where every secret lives and who issued it. If answering "where is this secret used" takes more than a few minutes, that is the thing to fix before the next advisory arrives.',
+      },
+      {
+        t: 'sources',
+        items: [
+          { label: 'SecurityWeek: CISA Adds Exploited Azure API Management Vulnerability to KEV', url: 'https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/' },
+          { label: 'ThreatDefence: Azure API Management CVE-2026-139934, rotation and hunting', url: 'https://threatdefence.com/article/azure-api-management-cve-2026-139934-secret-rotation-hunting' },
+          { label: 'Hive Security: CVE-2026-139934, Azure APIM\'s secrets outlive the patch', url: 'https://hivesecurity.gitlab.io/blog/azure-apim-cve-2026-139934-secrets-rotation/' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'linux-ipv6-conntrack-firewall-bypass-cve-2026-139281',
     title: 'Linux IPv6 Firewall Bypass CVE-2026-139281: Check Your Host',
     description:
