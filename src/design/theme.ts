@@ -32,6 +32,7 @@ export const THEMES: Record<N, Tokens> = {
   4: { bg: '#0b0806', fg: '#FFFFFF', muted: 'rgba(255,255,255,0.6)', line: 'rgba(255,255,255,0.2)', card: 'rgba(255,255,255,0.04)', accent: '#FF7A1A', radius: '0px', body: SANS, head: SANS, weight: '900', transform: 'uppercase', tracking: '-0.045em', h1: 'clamp(2.6rem,9vw,7rem)' },
   5: { bg: '#050403', fg: '#F4EEE6', muted: 'rgba(244,238,230,0.6)', line: 'rgba(255,255,255,0.14)', card: 'linear-gradient(160deg,#1a1612,#0a0807)', accent: '#FFB347', radius: '8px', body: SANS, head: SERIF, weight: '400', transform: 'none', tracking: '-0.01em', h1: 'clamp(2.8rem,7vw,5.4rem)' },
   6: { bg: '#f7f7f5', fg: '#111111', muted: 'rgba(17,17,17,0.55)', line: 'rgba(0,0,0,0.12)', card: '#FFFFFF', accent: '#5a3fd6', radius: '16px', body: SANS, head: SANS, weight: '500', transform: 'none', tracking: '-0.035em', h1: 'clamp(2.4rem,5.5vw,4.4rem)' },
+  7: { bg: '#FBFAF8', fg: '#1D1B2E', muted: 'rgba(29,27,46,0.6)', line: 'rgba(29,27,46,0.14)', card: '#FFFFFF', accent: '#6040d0', radius: '22px', body: SANS, head: SANS, weight: '500', transform: 'none', tracking: '-0.02em', h1: 'clamp(2.4rem,5.5vw,4.2rem)' },
 }
 
 export function themeVars(n: N): CSSProperties {
@@ -53,4 +54,4 @@ export function themeVars(n: N): CSSProperties {
   } as CSSProperties
 }
 
-export const isLight = (n: N) => n === 3 || n === 6
+export const isLight = (n: N) => n === 3 || n === 6 || n === 7

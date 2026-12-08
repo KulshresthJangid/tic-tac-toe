@@ -21,6 +21,7 @@ const V3Profile = lazy(() => import('./variants/V3Profile'))
 const V4Type = lazy(() => import('./variants/V4Type'))
 const V5Tunnel = lazy(() => import('./variants/V5Tunnel'))
 const V6Dots = lazy(() => import('./variants/V6Dots'))
+const V7Folds = lazy(() => import('./variants/V7Folds'))
 const DSA = lazy(() => import('./pages/DSA'))
 const DSAv2 = lazy(() => import('./pages/DSAv2'))
 const DSAv3 = lazy(() => import('./pages/DSAv3'))
@@ -42,6 +43,7 @@ export default function App() {
               <Route path="/v4-type" element={<V4Type />} />
               <Route path="/v5-tunnel" element={<V5Tunnel />} />
               <Route path="/v6-dots" element={<V6Dots />} />
+              <Route path="/v7-folds" element={<V7Folds />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/projects/:id" element={<ProjectDetail />} />
               <Route path="/apps" element={<Navigate to="/projects" replace />} />

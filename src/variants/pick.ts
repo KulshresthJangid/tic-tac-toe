@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from 'react'
 
-// Picks which of the six portfolio designs a visitor sees at "/".
-// - ?v=1..6 forces one (handy for sharing a specific design)
+// Picks which of the seven portfolio designs a visitor sees at "/".
+// - ?v=1..7 forces one (handy for sharing a specific design)
 // - otherwise random, never the same design twice in a row for the same browser
-// - a new design on every page load (refresh), so repeat visitors see all six
+// - a new design on every page load (refresh), so repeat visitors see all seven
 // - headless browsers (the SEO prerender) always get design 1, so the static HTML is deterministic
 export interface VariantMeta {
-  n: 1 | 2 | 3 | 4 | 5 | 6
+  n: 1 | 2 | 3 | 4 | 5 | 6 | 7
   path: string
   name: string
   blurb: string
@@ -19,6 +19,7 @@ export const VARIANTS: VariantMeta[] = [
   { n: 4, path: '/v4-type', name: 'Atelier', blurb: 'Bold typographic' },
   { n: 5, path: '/v5-tunnel', name: 'Tunnel', blurb: 'Project gallery' },
   { n: 6, path: '/v6-dots', name: 'Dots', blurb: 'Dot-matrix hands' },
+  { n: 7, path: '/v7-folds', name: 'Folds', blurb: 'Paper-craft slider' },
 ]
 
 const LAST_KEY = 'bwk-design-last'

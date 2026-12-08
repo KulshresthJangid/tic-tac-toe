@@ -10,6 +10,7 @@ const MAP = {
   4: lazy(() => import('./V4Type')),
   5: lazy(() => import('./V5Tunnel')),
   6: lazy(() => import('./V6Dots')),
+  7: lazy(() => import('./V7Folds')),
 } as const
 const LOADER_MS = 1700
 
@@ -61,7 +62,7 @@ function Loader({ onDone }: { onDone: () => void }) {
   )
 }
 
-/** "/" shows one of the six designs at random (see pick.ts), behind a short loader. */
+/** "/" shows one of the seven designs at random (see pick.ts), behind a short loader. */
 export default function RandomHome() {
   const [n] = useState(getDesign)
   // Headless browsers (the SEO prerender) skip the loader so the static HTML has real content.
