@@ -29,6 +29,128 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: 'linux-ipv6-conntrack-firewall-bypass-cve-2026-139281',
+    title: 'Linux IPv6 Firewall Bypass CVE-2026-139281: Check Your Host',
+    description:
+      'CVE-2026-139281 lets crafted IPv6 fragments bypass stateful Linux firewall rules. Who is exposed, how to check your kernel and the mitigation.',
+    h1: 'Linux IPv6 firewall bypass (CVE-2026-139281): are you exposed, and what to do',
+    excerpt:
+      'A one-line integer bug in the kernel\'s IPv6 conntrack code is rated 9.1 by Red Hat. Exposure depends on three conditions, and RHEL 9 had no fix as of 7 December.',
+    datePublished: '2026-12-08',
+    dateModified: '2026-12-08',
+    tags: ['Security', 'Linux', 'Netfilter', 'IPv6'],
+    projectId: 'homelab',
+    body: [
+      {
+        t: 'p',
+        text: 'CVE-2026-139281 is a bug in the Linux kernel\'s netfilter connection-tracking code for IPv6. Crafted IPv6 fragments can make the kernel record the wrong destination for a packet, so a stateful firewall rule is checked against one port while the packet is delivered to another. Red Hat rates it 9.1 out of 10 (CVSS 3.1, vector AV:N/AC:L/PR:N/UI:N). This note is for people who run Linux servers. It uses vendor pages and news coverage, with the source list at the end. Distro status changes daily, so check your vendor before you act.',
+      },
+      { t: 'h2', text: 'What the bug is' },
+      {
+        t: 'p',
+        text: 'The flaw is in IPv6 fragment reassembly, in net/ipv6/netfilter/nf_conntrack_reasm.c. The code stores the position of a header field in a variable that only holds values up to 255. A long chain of IPv6 extension headers pushes the position past that limit, the value wraps, and the wrong byte of the packet is overwritten during reassembly. Orca Security names the function find_prev_fhdr(). The code goes back to kernel 2.6.15, released in January 2006. The upstream fix is one line, and the fix was written by Jérémy Jean of ANSSI. Sources differ on who found the bug, so I am not naming a discoverer.',
+      },
+      { t: 'h2', text: 'What an attacker gets' },
+      {
+        t: 'p',
+        text: 'The sources describe a firewall bypass, not code execution: a rule that allows UDP 53 but not UDP 9999 can be fooled by a two-fragment packet that conntrack records as port 53 and the kernel delivers to port 9999. That matters when your only protection for a local service is a stateful rule. If the service already requires authentication, the firewall was a second layer and you still have the first. Red Hat\'s rating assumes no authentication and a remote attacker.',
+      },
+      { t: 'h2', text: 'Are you exposed' },
+      {
+        t: 'p',
+        text: 'Three conditions all need to be true, according to ComputingForGeeks. Orca states the module requirement in its own terms: the nf_defrag_ipv6 module must be loaded.',
+      },
+      {
+        t: 'ul',
+        items: [
+          'IPv6 is enabled on an interface that receives traffic from outside.',
+          'Connection tracking is active. firewalld, ufw, Docker or any ct state rule turns it on.',
+          'A stateful rule decides what reaches a local service.',
+        ],
+      },
+      {
+        t: 'p',
+        text: 'These checks come from the ComputingForGeeks guide. I have not run them on your hosts, and an empty lsmod result can be wrong on Ubuntu, where conntrack is built in.',
+      },
+      {
+        t: 'code',
+        lang: 'bash',
+        code: `# 0 means IPv6 is on
+cat /proc/sys/net/ipv6/conf/all/disable_ipv6
+
+# any global IPv6 address on an interface?
+ip -6 addr show scope global
+
+# conntrack and defrag modules loaded?
+lsmod | grep -E '^nf_conntrack |^nf_defrag_ipv6'
+
+# RHEL family: is the fix in the running kernel? No output means vulnerable.
+rpm -q --changelog kernel-core-$(uname -r) | grep 139281`,
+      },
+      {
+        t: 'p',
+        text: 'Do not compare uname -r against the upstream version numbers on an enterprise distro. Red Hat, Alma and Rocky backport fixes without changing the base version, so use the changelog check above.',
+      },
+      { t: 'h2', text: 'Patch status, as of 4 to 7 December' },
+      {
+        t: 'ul',
+        items: [
+          'Upstream: fixed in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 and 7.3.6, and in mainline from 7.4-rc1.',
+          'RHEL 8 and AlmaLinux 8: fixed, advisory RHSA-2026:107608 (ALSA-2026:107608 for Alma).',
+          'RHEL 9 and 10: affected, with the fix pending as of 7 December. AlmaLinux 9 and 10 and Rocky had no advisory as of 4 December.',
+          'Debian 12 and 13 and Ubuntu: vulnerable, no fixed package as of 3 to 7 December.',
+          'Fedora 44 and 45: already on a kernel past the fix (7.3.7).',
+        ],
+      },
+      { t: 'h2', text: 'What to do today' },
+      {
+        t: 'ul',
+        items: [
+          'Patched kernel available: update and reboot. On RHEL 8, sudo dnf upgrade --cve CVE-2026-139281 and then a reboot.',
+          'No fix for your distro yet: Red Hat\'s mitigation is to disable IPv6 on systems that do not need it. That removes all IPv6 connectivity on the host, so only do it where you are sure.',
+          'You need IPv6: Orca suggests dropping IPv6 fragments at the network edge. ComputingForGeeks gives a host rule for this, shown below. It is a third-party rule, not a vendor one.',
+        ],
+      },
+      {
+        t: 'code',
+        lang: 'nft',
+        code: `table ip6 cve139281 {
+  chain prerouting {
+    type filter hook prerouting priority -450; policy accept;
+    exthdr frag exists counter drop
+  }
+}`,
+      },
+      {
+        t: 'p',
+        text: 'Dropping all IPv6 fragments has a cost. ComputingForGeeks warns that it breaks large DNS-over-UDP replies, VPNs that rely on path MTU, and some large UDP syslog and SNMP traffic over IPv6. Test it on one host first and check the file with nft -c -f before loading it.',
+      },
+      { t: 'h2', text: 'What is not known' },
+      {
+        t: 'ul',
+        items: [
+          'Exploitation: all sources I read say no public proof of concept and no attacks in the wild at the time of writing. That can change.',
+          'Severity: Red Hat says 9.1 (Critical). Ubuntu rates it Medium (6.9 under CVSS 4.0) and SUSE rates it Important, so the number depends on your threat model.',
+          'Dates differ between sources for the CVE publication (30 November to 3 December).',
+        ],
+      },
+      { t: 'h2', text: 'What I am checking on my own server' },
+      {
+        t: 'p',
+        text: 'My home server runs CentOS Stream 9 behind Cloudflare, so I am running the checks above before deciding anything. I am not assuming it is safe because only port 80 is published: the IPv6 and conntrack conditions are what matter, and I will not know them until I run the commands.',
+      },
+      {
+        t: 'sources',
+        items: [
+          { label: 'The Hacker News: Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets', url: 'https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html' },
+          { label: 'Orca Security: 21-Year-Old Linux Kernel Flaw Enables Firewall Bypass via Crafted IPv6 Packets', url: 'https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/' },
+          { label: 'ComputingForGeeks: CVE-2026-139281, Check and Patch the IPv6 Firewall Bypass', url: 'https://computingforgeeks.com/cve-2026-139281-conntrack-ipv6-firewall-bypass/' },
+          { label: 'Red Hat: CVE-2026-139281', url: 'https://access.redhat.com/security/cve/cve-2026-139281' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'exchange-zero-day-cve-2026-145693',
     title: 'Exchange Zero-Day CVE-2026-145693: What to Do Now',
     description:
