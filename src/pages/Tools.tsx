@@ -261,7 +261,7 @@ export default function Tools() {
                         {ICONS[t.icon]}
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-xl font-semibold tracking-tight">{t.name}</span>
+                        <span className="block text-xl font-semibold tracking-tight pr-7">{t.name}</span>
                         <span className="block mt-1.5 text-[15px] leading-relaxed text-white/55">{t.description}</span>
                         <span className="mt-4 flex flex-wrap gap-2">
                           {t.tags.map((tag) => (
