@@ -2,13 +2,14 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { VARIANTS, getDesign } from './pick'
 import SiteFooter from './SiteFooter'
 
-// One design per visit, so load only the chosen one. Mobile visitors were downloading all five.
+// One design per visit, so load only the chosen one. Mobile visitors were downloading every design.
 const MAP = {
   1: lazy(() => import('./V1Axon')),
   2: lazy(() => import('./V2Metrics')),
   3: lazy(() => import('./V3Profile')),
   4: lazy(() => import('./V4Type')),
   5: lazy(() => import('./V5Tunnel')),
+  6: lazy(() => import('./V6Dots')),
 } as const
 const LOADER_MS = 1700
 
@@ -51,16 +52,16 @@ function Loader({ onDone }: { onDone: () => void }) {
         </div>
         <ul className="mt-5 flex justify-center gap-2" aria-hidden="true">
           {VARIANTS.map((v, i) => (
-            <li key={v.n} className="w-2 h-2 rounded-sm transition-colors" style={{ background: i === tick % 5 ? '#9B8CFF' : 'rgba(255,255,255,0.18)' }} />
+            <li key={v.n} className="w-2 h-2 rounded-sm transition-colors" style={{ background: i === tick % VARIANTS.length ? '#9B8CFF' : 'rgba(255,255,255,0.18)' }} />
           ))}
         </ul>
-        <p className="mt-3 text-[11px] text-white/40 h-4" aria-hidden="true">{VARIANTS[tick % 5].blurb}</p>
+        <p className="mt-3 text-[11px] text-white/40 h-4" aria-hidden="true">{VARIANTS[tick % VARIANTS.length].blurb}</p>
       </div>
     </div>
   )
 }
 
-/** "/" shows one of the five designs at random (see pick.ts), behind a short loader. */
+/** "/" shows one of the six designs at random (see pick.ts), behind a short loader. */
 export default function RandomHome() {
   const [n] = useState(getDesign)
   // Headless browsers (the SEO prerender) skip the loader so the static HTML has real content.

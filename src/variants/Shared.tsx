@@ -19,7 +19,7 @@ export function useVariantMeta(path: string) {
   )
 }
 
-/** Small fixed control to compare the five designs. Delete the <DesignSwitcher /> line in a variant to remove it. */
+/** Small fixed control to compare the designs. Delete the <DesignSwitcher /> line in a variant to remove it. */
 export function DesignSwitcher({ current, dark = true }: { current: number; dark?: boolean }) {
   const nav = useNavigate()
   const [open, setOpen] = useState(false)
@@ -43,7 +43,7 @@ export function DesignSwitcher({ current, dark = true }: { current: number; dark
       )}
       <div className={`flex items-center rounded-full border backdrop-blur ${base}`}>
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="px-3 py-2">
-          design 0{current}/05
+          design 0{current}/0{VARIANTS.length}
         </button>
         <button
           type="button"

@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from 'react'
 
-// Picks which of the five portfolio designs a visitor sees at "/".
-// - ?v=1..5 forces one (handy for sharing a specific design)
+// Picks which of the six portfolio designs a visitor sees at "/".
+// - ?v=1..6 forces one (handy for sharing a specific design)
 // - otherwise random, never the same design twice in a row for the same browser
-// - a new design on every page load (refresh), so repeat visitors see all five
+// - a new design on every page load (refresh), so repeat visitors see all six
 // - headless browsers (the SEO prerender) always get design 1, so the static HTML is deterministic
 export interface VariantMeta {
-  n: 1 | 2 | 3 | 4 | 5
+  n: 1 | 2 | 3 | 4 | 5 | 6
   path: string
   name: string
   blurb: string
@@ -18,6 +18,7 @@ export const VARIANTS: VariantMeta[] = [
   { n: 3, path: '/v3-profile', name: 'Profile', blurb: 'Bento profile' },
   { n: 4, path: '/v4-type', name: 'Atelier', blurb: 'Bold typographic' },
   { n: 5, path: '/v5-tunnel', name: 'Tunnel', blurb: 'Project gallery' },
+  { n: 6, path: '/v6-dots', name: 'Dots', blurb: 'Dot-matrix hands' },
 ]
 
 const LAST_KEY = 'bwk-design-last'
@@ -34,7 +35,7 @@ function safe<T>(fn: () => T, fallback: T): T {
 export function pickVariant(): VariantMeta['n'] {
   if (typeof window === 'undefined') return 1
   const forced = Number(new URLSearchParams(window.location.search).get('v'))
-  if (forced >= 1 && forced <= 5) return forced as VariantMeta['n']
+  if (forced >= 1 && forced <= VARIANTS.length) return forced as VariantMeta['n']
   if (navigator.webdriver) return 1
   const last = Number(safe(() => localStorage.getItem(LAST_KEY), null))
   const pool = VARIANTS.map((v) => v.n).filter((n) => n !== last)
