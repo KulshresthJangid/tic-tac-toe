@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CATS, SITE, works, type Cat, type Work } from '../data/site'
-import { CaseStudy, DesignSwitcher, useVariantMeta, usePrefersReducedMotion } from './Shared'
+import { CaseStudy, useVariantMeta, usePrefersReducedMotion } from './Shared'
 
 const ACCENT = '#9B8CFF'
 
@@ -157,7 +157,6 @@ export default function V1Axon() {
         </aside>
       </main>
       <CaseStudy work={open} onClose={() => setOpen(null)} className="bg-black text-white font-mono" accent={ACCENT} />
-      <DesignSwitcher current={1} />
     </div>
   )
 }

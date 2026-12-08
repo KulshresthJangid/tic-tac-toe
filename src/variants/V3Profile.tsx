@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE, arsenal, explore, timeline, works } from '../data/site'
-import { DesignSwitcher, useVariantMeta } from './Shared'
+import { useVariantMeta } from './Shared'
 
 const steps = [
   { t: 'Design', d: 'Draw the boundaries and the contracts first. Event storming before code, so the services have reasons to be separate.' },
@@ -159,7 +159,6 @@ export default function V3Profile() {
           <a className="underline underline-offset-4" href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         </p>
       </main>
-      <DesignSwitcher current={3} dark={false} />
     </div>
   )
 }

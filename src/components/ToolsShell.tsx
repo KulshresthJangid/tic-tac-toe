@@ -4,7 +4,7 @@ import { ArrowUpRight, Mic, Radar, Timer, Webhook } from 'lucide-react'
 import LogoMark from './LogoMark'
 import { SITE } from '../data/site'
 import type { Tool } from '../data/tools'
-import { VARIANTS, setDesign, useDesign } from '../variants/pick'
+import { useDesign } from '../variants/pick'
 import { themeVars } from '../design/theme'
 
 export function ToolIcon({ name, size = 26 }: { name: Tool['icon']; size?: number }) {
@@ -98,20 +98,6 @@ export default function ToolsShell({ children }: { children: ReactNode }) {
             <Link className="hover:text-[color:var(--fg)]" to="/privacy">Privacy</Link>
             <Link className="hover:text-[color:var(--fg)]" to="/terms">Terms</Link>
           </p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Switch design">
-            {VARIANTS.map((v) => (
-              <button
-                key={v.n}
-                type="button"
-                onClick={() => setDesign(v.n)}
-                aria-pressed={v.n === n}
-                className="dz-btn text-xs"
-                style={v.n === n ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : undefined}
-              >
-                0{v.n} {v.name}
-              </button>
-            ))}
-          </div>
         </div>
       </footer>
     </div>

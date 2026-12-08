@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { SITE } from '../data/site'
-import { VARIANTS, setDesign, useDesign } from '../variants/pick'
+import { useDesign } from '../variants/pick'
 import { themeVars } from './theme'
 
 const NAV = [
@@ -48,24 +48,7 @@ export default function DesignShell({ children }: { children: ReactNode }) {
               <Link className="dz-link" to="/terms">Terms</Link>
             </p>
           </div>
-          <div>
-            <p className="dz-eyebrow">Design</p>
-            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Switch design">
-              {VARIANTS.map((v) => (
-                <button
-                  key={v.n}
-                  type="button"
-                  onClick={() => setDesign(v.n)}
-                  aria-pressed={v.n === n}
-                  className="dz-btn text-xs"
-                  style={v.n === n ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : undefined}
-                >
-                  0{v.n} {v.name}
-                </button>
-              ))}
-            </div>
-            <Link to="/" className="inline-block mt-4 dz-muted dz-link">← Back to the home design</Link>
-          </div>
+          <Link to="/" className="dz-muted dz-link sm:self-end sm:justify-self-end">← Back to home</Link>
         </div>
       </footer>
     </div>

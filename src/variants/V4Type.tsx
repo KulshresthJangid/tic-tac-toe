@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE, works } from '../data/site'
-import { DesignSwitcher, useVariantMeta } from './Shared'
+import { useVariantMeta } from './Shared'
 
 const lines = ['BACKEND', 'SYSTEMS', 'CRAFT']
 
@@ -90,7 +90,6 @@ export default function V4Type() {
           </nav>
         </div>
       )}
-      <DesignSwitcher current={4} />
     </div>
   )
 }

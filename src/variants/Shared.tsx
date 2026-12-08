@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { Shuffle, X } from 'lucide-react'
-import { VARIANTS, reshuffle, setDesign } from './pick'
+import { Link } from 'react-router-dom'
+import { X } from 'lucide-react'
+import { VARIANTS, setDesign } from './pick'
 import { usePageMeta } from '../hooks/usePageMeta'
 import type { Work } from '../data/site'
 
@@ -16,45 +16,6 @@ export function useVariantMeta(path: string) {
     {
       canonical: 'https://buildwithkulshresth.com/',
     },
-  )
-}
-
-/** Small fixed control to compare the designs. Delete the <DesignSwitcher /> line in a variant to remove it. */
-export function DesignSwitcher({ current, dark = true }: { current: number; dark?: boolean }) {
-  const nav = useNavigate()
-  const [open, setOpen] = useState(false)
-  const base = dark ? 'bg-black/80 text-white border-white/20' : 'bg-white/90 text-black border-black/20'
-  return (
-    <div className="fixed bottom-4 left-4 z-[70] font-mono text-[11px]">
-      {open && (
-        <ul className={`mb-2 rounded-lg border backdrop-blur p-1 ${base}`}>
-          {VARIANTS.map((v) => (
-            <li key={v.n}>
-              <Link
-                to={v.path}
-                onClick={() => setOpen(false)}
-                className={`block px-3 py-1.5 rounded ${v.n === current ? 'opacity-100' : 'opacity-60 hover:opacity-100'}`}
-              >
-                0{v.n} {v.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className={`flex items-center rounded-full border backdrop-blur ${base}`}>
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="px-3 py-2">
-          design 0{current}/0{VARIANTS.length}
-        </button>
-        <button
-          type="button"
-          aria-label="Show a different design"
-          onClick={() => nav(VARIANTS[reshuffle(current) - 1].path)}
-          className="pr-3 py-2"
-        >
-          <Shuffle size={13} />
-        </button>
-      </div>
-    </div>
   )
 }
 

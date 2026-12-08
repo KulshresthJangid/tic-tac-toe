@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE, works } from '../data/site'
-import { DesignSwitcher, useVariantMeta, usePrefersReducedMotion } from './Shared'
+import { useVariantMeta, usePrefersReducedMotion } from './Shared'
 
 // Two hands reach toward each other, drawn live as a black dot-matrix (LED halftone) on a canvas.
 // The luminance source is one photo sheet of four hands; each hand periodically dissolves, dot by dot, into a second pose.
@@ -305,7 +305,6 @@ export default function V6Dots() {
           </ol>
         </section>
       </main>
-      <DesignSwitcher current={6} dark={false} />
     </div>
   )
 }

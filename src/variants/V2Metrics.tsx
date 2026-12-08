@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE, metrics, works } from '../data/site'
-import { DesignSwitcher, useVariantMeta, usePrefersReducedMotion } from './Shared'
+import { useVariantMeta, usePrefersReducedMotion } from './Shared'
 
 function CountUp({ to, prefix, suffix }: { to: number; prefix: string; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -83,7 +83,6 @@ export default function V2Metrics() {
           </p>
         </section>
       </main>
-      <DesignSwitcher current={2} />
     </div>
   )
 }

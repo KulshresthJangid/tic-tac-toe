@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE, works } from '../data/site'
-import { DesignSwitcher, useVariantMeta, usePrefersReducedMotion } from './Shared'
+import { useVariantMeta, usePrefersReducedMotion } from './Shared'
 
 // Paper-craft slider: five pastel colour fields, folded-paper objects floating at different depths,
 // a tall two-line title, a numbered tab list with a progress line, and a 2.5s looping slide transition.
@@ -488,7 +488,6 @@ export default function V7Folds() {
           </ol>
         </section>
       </main>
-      <DesignSwitcher current={7} dark={false} />
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE, works } from '../data/site'
-import { DesignSwitcher, useVariantMeta, usePrefersReducedMotion } from './Shared'
+import { useVariantMeta, usePrefersReducedMotion } from './Shared'
 
 const ACCENT = '#FFB347'
 const serif = { fontFamily: '"Instrument Serif", Georgia, serif' }
@@ -148,7 +148,6 @@ export default function V5Tunnel() {
           </ul>
         )}
       </main>
-      <DesignSwitcher current={5} />
     </div>
   )
 }
