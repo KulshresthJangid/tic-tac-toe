@@ -26,6 +26,15 @@
   .dz-link:hover { color: var(--accent); }
   .dz-btn { border: 1px solid var(--line); border-radius: calc(var(--radius) * 2); padding: 0.5rem 1.1rem; }
   .dz-btn:hover { border-color: var(--accent); color: var(--accent); }
+  /* /tools surfaces: every tint is mixed from the active design's own colours. */
+  .tl-fill { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+  .tl-fill-hover:hover { background: color-mix(in srgb, var(--fg) 9%, transparent); }
+  .tl-on { background: color-mix(in srgb, var(--fg) 10%, transparent); color: var(--fg); }
+  .tl-hair { border-color: color-mix(in srgb, var(--fg) 12%, transparent); }
+  .tl-hair-hover:hover { border-color: color-mix(in srgb, var(--fg) 32%, transparent); }
+  .tl-solid { background: var(--fg); color: var(--bg); }
+  .tl-soft { color: color-mix(in srgb, var(--fg) 66%, transparent); }
+  .tl-faint { color: color-mix(in srgb, var(--fg) 46%, transparent); }
 }
 
 @layer base {

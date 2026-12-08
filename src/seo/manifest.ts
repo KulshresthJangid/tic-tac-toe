@@ -6,6 +6,7 @@
 import { projects } from '../data/projects'
 import { works } from '../data/site'
 import { posts } from '../data/posts'
+import { tools } from '../data/tools'
 
 export type RouteKind = 'home' | 'page' | 'project' | 'blog-index' | 'blog-post'
 
@@ -26,6 +27,7 @@ export const seoRoutes: SeoRoute[] = [
   { path: '/privacy', kind: 'page', sources: ['src/pages/Privacy.tsx'] },
   { path: '/terms', kind: 'page', sources: ['src/pages/Terms.tsx'] },
   { path: '/tools', kind: 'page', sources: ['src/pages/Tools.tsx', 'src/data/tools.ts'] },
+  ...tools.map((t) => ({ path: `/tools/${t.id}`, kind: 'page' as const, lastmod: t.dateModified })),
   { path: '/projects', kind: 'page', sources: ['src/pages/Projects.tsx', 'src/data/site.ts'] },
   ...works.map((w) => ({ path: `/projects/${w.id}`, kind: 'project' as const, lastmod: projects.find((p) => p.id === w.id)?.dateModified ?? '2026-12-02' })),
   { path: '/blog', kind: 'blog-index', lastmod: [...posts.map((p) => p.dateModified)].sort().pop() },
