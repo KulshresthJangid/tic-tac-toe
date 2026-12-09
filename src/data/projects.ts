@@ -259,7 +259,7 @@ export const projects: Project[] = [
       'Integrating payment channels (Stripe) or messaging networks (Meta, WhatsApp) requires receiving live event notifications during development and testing. The naive approach, exposing a local port via ngrok or SSH tunnel, creates a direct public internet path into the developer\'s machine and introduces a live credential security risk. I built a centralized, secure webhook proxy server that eliminates this exposure entirely. The relay server receives all inbound webhook calls at a stable public HTTPS endpoint, handles vendor-specific verification handshakes (HMAC signature validation for Stripe, challenge-response for Meta), persists every payload to a database audit log, and forwards the event to the registered local target. Developers replay any logged event with a single click, eliminating the "trigger the event again" cycle that burns hours during integration debugging.',
     techStack: ['Node.js', 'Express', 'React', 'Vite', 'Tailwind CSS', 'MongoDB', 'JWT', 'Docker', 'Nginx'],
     status: 'LIVE',
-    liveUrl: 'https://buildwithkulshresth.com/webhook-proxy',
+    liveUrl: 'https://buildwithkulshresth.com/tools/webhook-proxy',
     githubUrl: 'https://github.com/KulshresthJangid/webhook-proxy',
     architecture: [
       'Express relay server: single public HTTPS endpoint receives all inbound webhook calls. Route-level handler resolves the target registration from MongoDB, validates the vendor HMAC signature or challenge-response, and forwards the payload to the registered local URL via Axios.',
