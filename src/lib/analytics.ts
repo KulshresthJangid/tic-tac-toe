@@ -2,11 +2,11 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 /**
- * GA4 measurement ID. Leave empty to disable analytics entirely (the default
- * until the property exists). Create the property in GA4 -> Admin -> Data
- * streams -> Web, paste the "G-..." ID here, rebuild, deploy.
+ * GA4 measurement ID (property "kulshresth-portfolio", web stream for
+ * buildwithkulshresth.com). Set it to an empty string to disable analytics
+ * entirely. A measurement ID is public: it is visible in the page source.
  */
-export const GA_MEASUREMENT_ID = ''
+export const GA_MEASUREMENT_ID = 'G-NJTQN165Z3'
 
 const CONSENT_KEY = 'analytics-consent'
 
