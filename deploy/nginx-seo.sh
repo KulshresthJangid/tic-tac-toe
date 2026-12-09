@@ -48,7 +48,7 @@ cp "$CONF" "$BAK"
 echo "Backup: $BAK"
 
 # Routes with a flat <route>.html in $DEST (keep in sync with src/seo/manifest.ts).
-TOP_PAGES="about hire privacy terms projects apps productivity blog"
+TOP_PAGES="about privacy terms projects blog"
 
 python3 - "$CONF" "$DEST" "$MARK_BEGIN" "$MARK_END" "$TOP_PAGES" "$BRAND_SLUGS" <<'PY'
 import re, sys
@@ -91,10 +91,19 @@ for p in pages:
     lines += [f"    location = /{p}  {{ root {dest}; try_files /{p}.html =404; error_page 404 /404.html; }}",
               f"    location = /{p}/ {{ return 301 /{p}; }}"]
 lines += ["",
-          "    # Sections with one page per slug: /projects/<id>, /services/<slug>, /blog/<slug>",
-          "    location = /services { return 301 /hire; }",
-          "    location = /services/ { return 301 /hire; }"]
-for sec in ("projects", "services", "blog"):
+          "    # Retired pages (pages removed from the site; mirrors the client-side redirects in src/App.tsx).",
+          "    location = /hire  { return 301 /; }",
+          "    location = /hire/ { return 301 /; }",
+          "    location = /apps  { return 301 /projects; }",
+          "    location = /apps/ { return 301 /projects; }",
+          "    location = /productivity  { return 301 /tools; }",
+          "    location = /productivity/ { return 301 /tools; }",
+          "    # Service pages were deleted with no equivalent: 410 Gone drops them from Google faster than 404.",
+          "    location = /services { return 410; }",
+          "    location ^~ /services/ { return 410; }",
+          "",
+          "    # Sections with one page per slug: /projects/<id>, /blog/<slug>"]
+for sec in ("projects", "blog"):
     lines += [f"    location ^~ /{sec}/ {{",
               f"        rewrite ^/{sec}/(.+)/$ /{sec}/$1 permanent;",
               f"        root {dest};",
