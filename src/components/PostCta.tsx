@@ -21,7 +21,8 @@ export default function PostCta({ slug, title, variant, hook }: Props) {
       style={{
         borderColor: 'var(--accent)',
         borderLeftWidth: 4,
-        background: 'color-mix(in srgb, var(--accent) 7%, var(--card))',
+        // Tint layered over --card, which is a gradient in one design, so no color-mix on it.
+        background: 'linear-gradient(color-mix(in srgb, var(--accent) 8%, transparent), color-mix(in srgb, var(--accent) 8%, transparent)), var(--card)',
       }}
     >
       <p className="dz-eyebrow">{c.eyebrow}</p>
@@ -37,7 +38,7 @@ export default function PostCta({ slug, title, variant, hook }: Props) {
           href={href}
           data-cta={`post-cta-${slug}`}
           className="inline-block px-5 py-2.5 font-semibold"
-          style={{ background: 'var(--accent)', color: 'var(--bg)', borderRadius: 'calc(var(--radius) * 2)' }}
+          style={{ background: 'var(--accent)', color: 'var(--on-accent)', borderRadius: 'calc(var(--radius) * 2)' }}
         >
           {c.button}
         </a>
