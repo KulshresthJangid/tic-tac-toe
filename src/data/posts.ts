@@ -4,6 +4,8 @@
 // Google SRE Workbook) is a description of their public documentation, not
 // something I measured.
 
+import type { CtaVariant } from './postCta'
+
 export type PostBlock =
   | { t: 'h2'; text: string }
   | { t: 'p'; text: string }
@@ -24,6 +26,8 @@ export interface Post {
   tags: string[]
   /** The case study this post expands on. */
   projectId: string
+  /** End-of-post call to action. Omit to use DEFAULT_CTA. */
+  cta?: { variant: CtaVariant; hook: string }
   body: PostBlock[]
 }
 
@@ -38,6 +42,7 @@ export const posts: Post[] = [
     dateModified: '2026-12-11',
     tags: ["Backend", "API design", "PostgreSQL", "AI agents"],
     projectId: "webhook-proxy",
+    cta: { variant: "backend", hook: "Seeing duplicate charges, emails or webhook runs after retries? Send me the endpoint and I will tell you where it is not repeat-safe." },
     body: [
       {"t": "p", "text": "A tool call times out. The agent does not know whether the email went out or the payment was taken, so it tries again. The same thing happens with browsers, queue consumers and webhook senders. An operation is idempotent when running it twice has the same effect as running it once. This note shows one way to get there with an idempotency key and Postgres. The code is a sketch that I have not run, so test it before you copy it."},
       {"t": "h2", "text": "How to make an API idempotent"},
@@ -72,6 +77,7 @@ export const posts: Post[] = [
     dateModified: "2026-12-11",
     tags: ["India", "Authentication", "WhatsApp", "Compliance"],
     projectId: "sso-platform",
+    cta: { variant: "auth", hook: "Phone-number login for users in India? I will review how your sign-in copes with the new SIM rule before you build for it." },
     body: [
       {"t": "p", "text": "Update, 11 December 2026: India has relaxed its SIM binding rule. A telecom ministry letter dated 10 December, reviewed by Reuters, drops the requirement that would have stopped messaging apps working when the registered SIM is removed. An earlier version of this post planned around that strict rule and a 31 December deadline. I have not seen the letter or any official statement, so everything here comes from news reports of it."},
       {"t": "h2", "text": "What changed"},
@@ -96,6 +102,7 @@ export const posts: Post[] = [
     dateModified: "2026-12-11",
     tags: ["Security", "IIS", "ASP.NET", "Incident response"],
     projectId: "homelab",
+    cta: { variant: "exposure", hook: "Running IIS or classic ASP.NET? Send me your server list and I will tell you which of these three fixes each one still needs." },
     body: [
       {"t": "h2", "text": "11 December update: a third flaw, CVE-2026-105519"},
       {"t": "p", "text": "On 10 December Microsoft released an out-of-band Windows update for CVE-2026-105519, an IIS path equivalence flaw rated CVSS 8.1, and reports active exploitation. It is separate from both updates below. If you patched on 8 December, you still need this one. The rest of this note was written on 10 December about NemesIIS and IIS2Bleed."},
@@ -139,6 +146,7 @@ export const posts: Post[] = [
     dateModified: '2026-12-09',
     tags: ["Outage", "GitHub", "CI/CD", "Webhooks"],
     projectId: "webhook-proxy",
+    cta: { variant: "backend", hook: "Did the 2 December outage drop deploys or events for you? I will check how your CI and webhooks handle missed deliveries." },
     body: [
       {"t": "p", "text": "On 2 December GitHub had an incident called \"Incident with Webhooks and Actions\". It ran from 16:26 to 20:51 UTC. GitHub's first public explanation was a database-related cause. The more useful detail for anyone who builds on GitHub is in the status page's later updates. Some events that should have triggered workflows were not processed, and GitHub said they cannot be replayed automatically. This note is for people whose CI, deploys or integrations depend on GitHub events. The timeline comes from GitHub's own status page. A separate Actions incident on 7 December is covered briefly at the end."},
       {"t": "h2", "text": "Timeline, 2 December, all times UTC"},
@@ -167,6 +175,7 @@ export const posts: Post[] = [
     dateModified: '2026-12-09',
     tags: ["Security", "Backups", "Veeam", "Acronis"],
     projectId: "homelab",
+    cta: { variant: "exposure", hook: "Is your backup console reachable from the internet? I will check its exposure, patch level and credentials." },
     body: [
       {"t": "p", "text": "Backup tools hold two things an attacker wants: credentials for the systems they protect, and the data you would restore from. This week two backup products had serious flaws reported as exploited. One is the Acronis Backup plugin for cPanel and Plesk hosting panels. The other is Veeam Service Provider Console (VSPC), which managed service providers use to run backups for many customers. This note separates what is confirmed from what is only reported. It rests on three secondary write-ups, listed at the end. I did not read the Acronis, Veeam or CISA pages myself, so check those before you act."},
       {"t": "h2", "text": "Acronis: CVE-2026-87887"},
@@ -197,6 +206,7 @@ export const posts: Post[] = [
     dateModified: '2026-12-09',
     tags: ["Security", "Identity", "Auth", "PingIDM"],
     projectId: "sso-platform",
+    cta: { variant: "exposure", hook: "Running PingIDM? I will check your version, how it is exposed, and what to rotate." },
     body: [
       {"t": "p", "text": "PingIDM is Ping Identity's identity management server, which was ForgeRock Identity Management before the 2023 acquisition. It creates, changes and removes accounts in other systems, so it holds credentials for those systems. On 4 December CISA added two PingIDM flaws, CVE-2026-80325 and CVE-2026-80326, to its Known Exploited Vulnerabilities list. This note is for people who run PingIDM or who depend on one. It uses three secondary write-ups, listed at the end. I did not read Ping's own advisory, which the sources say is behind a support login, so confirm the details with Ping before you act."},
       {"t": "h2", "text": "The two flaws"},
@@ -230,6 +240,7 @@ export const posts: Post[] = [
     dateModified: '2026-12-08',
     tags: ['Security', 'Azure', 'API Gateway', 'Secrets'],
     projectId: 'sso-platform',
+    cta: { variant: "exposure", hook: "Using Azure API Management? I will check your patch status and which secrets to rotate." },
     body: [
       {
         t: 'p',
@@ -347,6 +358,7 @@ curl -i -H "Ocp-Apim-Subscription-Key: <old-key>" https://<gateway>/<api>`,
     dateModified: '2026-12-08',
     tags: ['Security', 'Linux', 'Netfilter', 'IPv6'],
     projectId: 'homelab',
+    cta: { variant: "exposure", hook: "Linux hosts with IPv6 and a host firewall? I will check whether yours can be bypassed." },
     body: [
       {
         t: 'p',
@@ -469,6 +481,7 @@ rpm -q --changelog kernel-core-$(uname -r) | grep 139281`,
     dateModified: '2026-12-08',
     tags: ['Security', 'Exchange', 'Zero-day', 'Incident response'],
     projectId: 'sso-platform',
+    cta: { variant: "exposure", hook: "Self-hosting Exchange? I will check your patch level, exposure and signs of compromise." },
     body: [
       {
         t: 'p',
@@ -574,6 +587,7 @@ rpm -q --changelog kernel-core-$(uname -r) | grep 139281`,
     dateModified: '2026-12-07',
     tags: ['Cryptography', 'RSA', 'Security', 'Post-quantum'],
     projectId: 'sso-platform',
+    cta: { variant: "exposure", hook: "Not sure what this means for your own keys and certificates? I will check what you actually use and what, if anything, needs to change." },
     body: [
       {
         t: 'p',
@@ -652,6 +666,7 @@ rpm -q --changelog kernel-core-$(uname -r) | grep 139281`,
     dateModified: '2026-11-21',
     tags: ['Webhooks', 'Node.js', 'Stripe', 'Security'],
     projectId: 'webhook-proxy',
+    cta: { variant: "backend", hook: "Webhooks flaky in production? I will review your signature checks, retries and replay handling." },
     body: [
       {
         t: 'p',
@@ -754,6 +769,7 @@ export function verifyStripeSignature(
     dateModified: '2026-11-21',
     tags: ['SRE', 'Prometheus', 'SLO', 'Observability'],
     projectId: 'slo-observability',
+    cta: { variant: "backend", hook: "Alerts too noisy or too late? Send me your SLOs and alert rules and I will tell you what to change first." },
     body: [
       {
         t: 'p',
@@ -842,6 +858,7 @@ export function verifyStripeSignature(
     dateModified: '2026-11-21',
     tags: ['OIDC', 'Spring Boot', 'Security', 'Multi-tenancy'],
     projectId: 'sso-platform',
+    cta: { variant: "auth", hook: "Adding SSO for enterprise customers? I will review your design before you build it." },
     body: [
       {
         t: 'p',

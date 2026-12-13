@@ -5,6 +5,8 @@ import DesignShell from '../design/DesignShell'
 import { getPost, type PostBlock } from '../data/posts'
 import { projects } from '../data/projects'
 import { isoDate, absoluteUrl, AUTHOR, PUBLISHER } from '../lib/seo'
+import PostCta from '../components/PostCta'
+import { DEFAULT_CTA } from '../data/postCta'
 import NotFound from './NotFound'
 
 function Inline({ text }: { text: string }) {
@@ -89,6 +91,7 @@ export default function BlogPost() {
           {post.dateModified !== post.datePublished && <> · Updated <time dateTime={post.dateModified}>{post.dateModified}</time></>}
         </p>
         {post.body.map((b, i) => <Block key={i} block={b} />)}
+        <PostCta slug={post.slug} title={post.title} variant={(post.cta ?? DEFAULT_CTA).variant} hook={(post.cta ?? DEFAULT_CTA).hook} />
         {project && (
           <aside className="dz-card p-5 mt-10 text-sm dz-muted">
             This note expands on the <Link className="dz-accent underline" to={`/projects/${project.id}`}>{project.title.split(':')[0]} case study</Link>.
