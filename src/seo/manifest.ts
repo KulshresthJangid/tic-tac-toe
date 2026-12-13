@@ -29,7 +29,7 @@ export const seoRoutes: SeoRoute[] = [
   { path: '/tools', kind: 'page', sources: ['src/pages/Tools.tsx', 'src/data/tools.ts'] },
   ...tools.map((t) => ({ path: `/tools/${t.id}`, kind: 'page' as const, lastmod: t.dateModified })),
   { path: '/projects', kind: 'page', sources: ['src/pages/Projects.tsx', 'src/data/site.ts'] },
-  ...works.map((w) => ({ path: `/projects/${w.id}`, kind: 'project' as const, lastmod: projects.find((p) => p.id === w.id)?.dateModified ?? '2026-12-02' })),
+  ...works.filter((w) => w.id !== 'tools').map((w) => ({ path: `/projects/${w.id}`, kind: 'project' as const, lastmod: projects.find((p) => p.id === w.id)?.dateModified ?? '2026-12-02' })),
   { path: '/blog', kind: 'blog-index', lastmod: [...posts.map((p) => p.dateModified)].sort().pop() },
   ...posts.map((p) => ({ path: `/blog/${p.slug}`, kind: 'blog-post' as const, lastmod: p.dateModified })),
 ]

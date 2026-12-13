@@ -418,6 +418,7 @@ export default function V7Folds() {
             </h1>
             <nav aria-label="Primary" className="pointer-events-auto flex items-center gap-[clamp(14px,2.2vw,32px)] pt-1 text-[13px] font-medium">
               <Link to="/projects" className="hover:opacity-60 max-[820px]:hidden">Work</Link>
+              <Link to="/tools" className="hover:opacity-60 max-[820px]:hidden">Tools</Link>
               <Link to="/blog" className="hover:opacity-60 max-[820px]:hidden">Notes</Link>
               <Link to="/about" className="hover:opacity-60 max-[820px]:hidden">About</Link>
               <a href={SITE.links.email} className="whitespace-nowrap rounded-full px-4 py-2 text-[#FAF6F0]" style={{ background: INK }}>Get in touch</a>

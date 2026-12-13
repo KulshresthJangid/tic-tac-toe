@@ -19,6 +19,23 @@ const LOOP = 20
 const LEVELS = [0, 0.26, 0.52, 0.78, 1]
 const INK = '#0d0d0d'
 
+// The hands are drawn in running code instead of dots. Each row scrolls one line of real backend code.
+const CODE = [
+  '@KafkaListener(topics = "orders", groupId = "billing") public void onOrder(OrderEvent e) { repo.save(e.toEntity()); }',
+  'redis.opsForValue().set("session:" + id, token, Duration.ofMinutes(30)); if (!jwt.verify(token)) throw new UnauthorizedException();',
+  'kubectl rollout status deployment/auth-service --timeout=120s && kubectl get pods -l app=auth -o wide',
+  'server { listen 80; location /api/ { proxy_pass http://127.0.0.1:3002; proxy_set_header X-Forwarded-Proto https; } }',
+  '@Transactional public Invoice charge(UUID id) { return gateway.capture(id).orElseThrow(NotFoundException::new); }',
+  'producer.send(new ProducerRecord<>("events", key, payload)).get(); consumer.commitSync(); channel.ack(msg);',
+  'CREATE INDEX idx_leads_tenant ON leads (tenant_id, created_at DESC); SELECT * FROM sessions WHERE expires_at > now();',
+  'channel.consume("pipeline_jobs", async (msg) => { await runPipeline(JSON.parse(msg.content)); channel.ack(msg); });',
+].map((l) => l.replace(/ /g, '.') + '..')
+const CHARS = Array.from(new Set(CODE.join('').split('')))
+const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace'
+// glyph size and ink strength per density level (level 0 is empty)
+const GLYPH_SIZE = [0, 0.95, 1.05, 1.15, 1.25]
+const GLYPH_ALPHA = [0, 0.55, 0.75, 0.9, 1]
+
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 const smooth = (a: number, b: number, x: number) => {
   const t = clamp((x - a) / (b - a))
@@ -51,6 +68,9 @@ function DotHands({ reduced }: { reduced: boolean }) {
     const fB = mk()
     const cA = fA.getContext('2d', { willReadFrequently: true })
     const cB = fB.getContext('2d', { willReadFrequently: true })
+    let atlas: HTMLCanvasElement | null = null
+    let gw = 1
+    let gh = 1
     let raf = 0
     let visible = true
     let alive = true
@@ -69,6 +89,27 @@ function DotHands({ reduced }: { reduced: boolean }) {
       rows = Math.ceil(H / rowStep)
       fA.width = fB.width = cols
       fA.height = fB.height = rows
+      buildAtlas()
+    }
+
+    // Every character is drawn once per level into a sheet, then stamped per cell: much cheaper than fillText.
+    const buildAtlas = () => {
+      gw = Math.ceil(step * 1.5 * DPR)
+      gh = Math.ceil(rowStep * 0.95 * DPR)
+      const a = mk()
+      a.width = gw * CHARS.length
+      a.height = gh * LEVELS.length
+      const ac = a.getContext('2d')
+      if (!ac) return
+      ac.fillStyle = INK
+      ac.textAlign = 'center'
+      ac.textBaseline = 'middle'
+      for (let lv = 1; lv < LEVELS.length; lv++) {
+        ac.font = `${lv >= 3 ? 600 : 500} ${Math.round(step * 1.45 * GLYPH_SIZE[lv] * DPR)}px ${MONO}`
+        ac.globalAlpha = GLYPH_ALPHA[lv]
+        for (let c = 0; c < CHARS.length; c++) ac.fillText(CHARS[c], c * gw + gw / 2, lv * gh + gh / 2)
+      }
+      atlas = a
     }
 
     const place = (c: CanvasRenderingContext2D, key: keyof typeof SRC, left: boolean, t: number) => {
@@ -96,7 +137,7 @@ function DotHands({ reduced }: { reduced: boolean }) {
     }
 
     const render = (tIn: number) => {
-      if (!ready || !cA || !cB || !cols || !rows) return
+      if (!ready || !cA || !cB || !cols || !rows || !atlas) return
       const t = ((tIn % LOOP) + LOOP) % LOOP
       for (const [c, keys] of [
         [cA, ['LA', 'RA']],
@@ -120,15 +161,16 @@ function DotHands({ reduced }: { reduced: boolean }) {
       const mL = mixAt(t, 6.2, 14.6, 1.6)
       const mR = mixAt(t, 2.4, 10.4, 1.6)
       const tick = Math.floor(t * 7)
-      const R = step * 0.46
       const portrait = H > W
       const qx = portrait ? 0.44 : 0.2
       const qy = portrait ? 0.33 : 0.385
-      const paths = LEVELS.map(() => new Path2D())
+      const charIndex = new Map(CHARS.map((c, k) => [c, k]))
 
       for (let j = 0; j < rows; j++) {
         const glitch = hash(j, tick) > 0.965 ? Math.round((hash(tick, j) - 0.5) * 8) : 0
         const py = (j + 0.5) * rowStep
+        const line = CODE[j % CODE.length]
+        const off = Math.floor(tIn * (5 + hash(j, 3.3) * 9)) + j * 13
         const ey = (py / H - qy) / 0.085
         for (let i = 0; i < cols; i++) {
           const seed = 0.55 * hash(i, j) + 0.45 * hash(j * 3.1, 7.7)
@@ -157,14 +199,12 @@ function DotHands({ reduced }: { reduced: boolean }) {
             }
           }
           if (lv === 0) continue
-          const r = lv === 1 ? R * 0.38 : R * LEVELS[lv]
           const x = (i + 0.5) * step
-          paths[lv].moveTo(x + r, py)
-          paths[lv].arc(x, py, r, 0, Math.PI * 2)
+          const ch = line[(((i + off) % line.length) + line.length) % line.length]
+          const ci = charIndex.get(ch) ?? 0
+          ctx.drawImage(atlas, ci * gw, lv * gh, gw, gh, x - gw / 2 / DPR, py - gh / 2 / DPR, gw / DPR, gh / DPR)
         }
       }
-      ctx.fillStyle = INK
-      for (let k = 1; k < paths.length; k++) ctx.fill(paths[k])
     }
 
     const loop = (now: number) => {
@@ -248,6 +288,7 @@ export default function V6Dots() {
             </h1>
             <nav aria-label="Primary" className="flex items-center gap-[clamp(18px,2.6vw,40px)] max-md:hidden">
               <Link to="/projects" className="text-[#3a3a3a] hover:text-black transition-colors">Work</Link>
+              <Link to="/tools" className="text-[#3a3a3a] hover:text-black transition-colors">Tools</Link>
               <Link to="/blog" className="text-[#3a3a3a] hover:text-black transition-colors">Notes</Link>
               <Link to="/about" className="text-[#3a3a3a] hover:text-black transition-colors">About</Link>
               <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" className="text-[#3a3a3a] hover:text-black transition-colors">GitHub</a>

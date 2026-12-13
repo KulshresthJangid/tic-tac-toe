@@ -18,6 +18,7 @@ export default function SiteFooter() {
           <ul className="space-y-2">
             <li><Link className="hover:text-white" to="/about">About</Link></li>
             <li><Link className="hover:text-white" to="/projects">Case studies</Link></li>
+            <li><Link className="hover:text-white" to="/tools">Tools</Link></li>
             <li><Link className="hover:text-white" to="/blog">Blog</Link></li>
           </ul>
         </nav>

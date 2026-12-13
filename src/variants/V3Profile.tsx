@@ -113,7 +113,7 @@ export default function V3Profile() {
           <section className={`${card} md:col-span-2`} aria-label="Selected work">
             <h2 className="text-xs uppercase tracking-widest text-black/45 mb-3">Selected work</h2>
             <ul className="divide-y divide-black/10">
-              {works.slice(0, 5).map((w) => (
+              {[...works.slice(0, 5), ...works.filter((w) => w.id === 'tools')].map((w) => (
                 <li key={w.id}>
                   <Link to={w.href} className="flex justify-between gap-4 py-3 hover:text-[#F26B21] transition-colors">
                     <span className="font-medium">{w.name}</span>

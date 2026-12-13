@@ -137,6 +137,20 @@ export const works: Work[] = [
     result: '[RESULT: add verified outcome]',
     href: '/about',
   },
+  {
+    id: 'tools',
+    name: 'Tools',
+    tag: 'WEBHOOKS / TRANSCRIPTION / LOGGING / LEADS',
+    cat: 'TOOLS',
+    status: 'LIVE',
+    summary: 'Four small tools I built and run on my own server: a webhook relay, a Hinglish audio transcriber, a session logger and a lead finder.',
+    stack: ['FastAPI', 'Node.js', 'Express', 'React', 'PostgreSQL', 'Docker'],
+    problem: 'Everyday jobs like testing webhooks or transcribing audio usually mean a hosted service with a fee, or a third party holding your data.',
+    built: 'Webhook Proxy, Hinglish Transcriptor, Session Logger and LeadGen Pro (Drip). Each has its own page that says what it does and what it does not.',
+    runs: 'Self-hosted on my own server.',
+    result: 'Live. Open any of them from the tools page.',
+    href: '/tools',
+  },
 ]
 
 // Search-intent copy for the case studies Search Console shows impressions for. Facts come from projects.ts.

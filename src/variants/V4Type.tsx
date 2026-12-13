@@ -84,6 +84,7 @@ export default function V4Type() {
           <button type="button" onClick={() => setMenu(false)} className="absolute top-5 right-5 border border-white/40 px-3 py-1.5 text-[11px] uppercase tracking-widest">Close</button>
           <nav className="text-5xl sm:text-7xl font-black uppercase tracking-tight space-y-2">
             <a href="#work" onClick={() => setMenu(false)} className="block hover:text-[#FF7A1A]">Work</a>
+            <Link to="/tools" className="block hover:text-[#FF7A1A]">Tools</Link>
             <Link to="/about" className="block hover:text-[#FF7A1A]">About</Link>
             <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" className="block hover:text-[#FF7A1A]">GitHub ↗</a>
             <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" className="block hover:text-[#FF7A1A]">LinkedIn ↗</a>
