@@ -155,7 +155,7 @@ export const tools: Tool[] = [
     access: 'API key',
     github: 'https://github.com/KulshresthJangid/tool-voicecloner',
     seoTitle: 'Voice Cloner: Narration in Your Own Voice, Self-Hosted',
-    seoDesc: 'A self-hosted tool that turns a script into narration in your own voice with the open-source Qwen3-TTS model. It runs on my server and nothing goes to a third party.',
+    seoDesc: 'A self-hosted tool that turns a script into narration in your own voice with open-source Qwen3-TTS. It runs on my server, not a third-party service.',
     h1: 'Voice Cloner: narration in your own voice, generated on my own server',
     intro:
       'Narrating a video or a post by hand takes many takes and a quiet room. This tool takes a short recording of your own voice as a reference, then reads any script back in that voice. It runs on my own hardware with an open-source model, so there is no per-minute fee, and your recordings are not sent to a third-party service.',
