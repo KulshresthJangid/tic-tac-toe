@@ -1,3 +1,4 @@
+import { BLOG_URL } from '../lib/seo'
 import type { ReactNode } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { SITE } from '../data/site'
@@ -7,7 +8,7 @@ import { themeVars } from './theme'
 const NAV = [
   { to: '/projects', label: 'Work' },
   { to: '/tools', label: 'Tools' },
-  { to: '/blog', label: 'Notes' },
+  { to: BLOG_URL, label: 'Notes' },
   { to: '/about', label: 'About' },
 ]
 

@@ -30,7 +30,8 @@ async function expectStatus(path, status, location) {
 
 console.log('Indexing hygiene')
 await expectStatus('/this-page-does-not-exist-12345', 404)
-await expectStatus('/blog/does-not-exist', 404)
+await expectStatus('/blog/does-not-exist', 301, '/does-not-exist') // moved to blog.buildwithkulshresth.com
+await expectStatus('/blog', 301, '/')
 await expectStatus('/services/does-not-exist', 404)
 await expectStatus('/kaizex', 301, '/projects/social-saas')
 await expectStatus('/kaizex/', 301, '/projects/social-saas')

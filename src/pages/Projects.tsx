@@ -1,3 +1,4 @@
+import { blogPostUrl } from '../lib/seo'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
 import DesignShell from '../design/DesignShell'
@@ -41,7 +42,7 @@ export default function Projects() {
       <ul className="mt-6 border-t dz-line">
         {posts.map((p) => (
           <li key={p.slug} className="border-b dz-line py-5">
-            <Link to={`/blog/${p.slug}`} className="dz-link text-lg">{p.title}</Link>
+            <Link to={blogPostUrl(p.slug)} className="dz-link text-lg">{p.title}</Link>
             <span className="block mt-1 dz-muted max-w-2xl">{p.excerpt}</span>
           </li>
         ))}

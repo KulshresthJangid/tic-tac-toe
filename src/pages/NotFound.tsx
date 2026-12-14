@@ -1,3 +1,4 @@
+import { BLOG_URL } from '../lib/seo'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
 import DesignShell from '../design/DesignShell'
@@ -12,7 +13,7 @@ export default function NotFound() {
       <p className="mt-8 flex flex-wrap gap-3 text-sm">
         <Link className="dz-btn" to="/">Home</Link>
         <Link className="dz-btn" to="/projects">Work</Link>
-        <Link className="dz-btn" to="/blog">Notes</Link>
+        <Link className="dz-btn" to={BLOG_URL}>Notes</Link>
       </p>
     </DesignShell>
   )

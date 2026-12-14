@@ -4,8 +4,6 @@
 // committed copy, if the API is unreachable). Paragraph text supports `inline code` between
 // backticks. Anything attributed to a third party is a description of their public documentation.
 
-import type { CtaVariant } from './postCta'
-
 export type PostBlock =
   | { t: 'h2'; text: string }
   | { t: 'p'; text: string }
@@ -27,7 +25,7 @@ export interface Post {
   /** The case study this post expands on. */
   projectId: string
   /** End-of-post call to action. Omit to use DEFAULT_CTA. */
-  cta?: { variant: CtaVariant; hook: string }
+  cta?: { variant: string; hook: string }
   body: PostBlock[]
 }
 

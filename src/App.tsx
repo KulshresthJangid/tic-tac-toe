@@ -10,8 +10,6 @@ import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import Tools from './pages/Tools'
 import ToolDetail from './pages/ToolDetail'
-import Blog from './pages/Blog'
-import BlogPost from './pages/BlogPost'
 import ProtectedRoute from './components/ProtectedRoute'
 import NotFound from './pages/NotFound'
 
@@ -55,8 +53,6 @@ export default function App() {
               <Route path="/productivity" element={<Navigate to="/" replace />} />
               <Route path="/hire" element={<Navigate to="/" replace />} />
               <Route path="/services/*" element={<Navigate to="/" replace />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/ai-ml" element={<ProtectedRoute><AIMLRoadmap /></ProtectedRoute>} />

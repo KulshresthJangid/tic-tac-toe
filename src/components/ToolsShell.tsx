@@ -1,3 +1,4 @@
+import { BLOG_URL } from '../lib/seo'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Mic, Radar, Timer, Webhook } from 'lucide-react'
@@ -34,7 +35,7 @@ const NAV = [
   { to: '/', label: 'Home' },
   { to: '/tools', label: 'Tools' },
   { to: '/projects', label: 'Projects' },
-  { to: '/blog', label: 'Blog' },
+  { to: BLOG_URL, label: 'Blog' },
   { to: '/about', label: 'About' },
 ]
 

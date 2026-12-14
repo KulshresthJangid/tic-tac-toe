@@ -1,3 +1,4 @@
+import { blogPostUrl } from '../lib/seo'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
 import DesignShell from '../design/DesignShell'
@@ -128,7 +129,7 @@ export default function ProjectDetail() {
           <h2 className="dz-eyebrow">Write-ups</h2>
           <ul className="mt-4 space-y-2">
             {related.map((p) => (
-              <li key={p.slug}><Link className="dz-link underline" to={`/blog/${p.slug}`}>{p.h1}</Link></li>
+              <li key={p.slug}><Link className="dz-link underline" to={blogPostUrl(p.slug)}>{p.h1}</Link></li>
             ))}
           </ul>
         </section>

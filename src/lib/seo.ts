@@ -1,4 +1,7 @@
 export const SITE_URL = 'https://buildwithkulshresth.com'
+/** The blog lives on its own subdomain (served by tool-admin-blog). */
+export const BLOG_URL = 'https://blog.buildwithkulshresth.com'
+export const blogPostUrl = (slug: string) => `${BLOG_URL}/${slug}`
 
 export interface Crumb {
   name: string

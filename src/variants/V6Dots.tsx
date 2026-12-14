@@ -1,3 +1,4 @@
+import { BLOG_URL } from '../lib/seo'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE, works } from '../data/site'
@@ -289,7 +290,7 @@ export default function V6Dots() {
             <nav aria-label="Primary" className="flex items-center gap-[clamp(18px,2.6vw,40px)] max-md:hidden">
               <Link to="/projects" className="text-[#3a3a3a] hover:text-black transition-colors">Work</Link>
               <Link to="/tools" className="text-[#3a3a3a] hover:text-black transition-colors">Tools</Link>
-              <Link to="/blog" className="text-[#3a3a3a] hover:text-black transition-colors">Notes</Link>
+              <Link to={BLOG_URL} className="text-[#3a3a3a] hover:text-black transition-colors">Notes</Link>
               <Link to="/about" className="text-[#3a3a3a] hover:text-black transition-colors">About</Link>
               <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" className="text-[#3a3a3a] hover:text-black transition-colors">GitHub</a>
             </nav>

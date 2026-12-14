@@ -1,3 +1,4 @@
+import { BLOG_URL, blogPostUrl } from '../lib/seo'
 import { Link } from 'react-router-dom'
 import { SITE, works } from '../data/site'
 import { posts } from '../data/posts'
@@ -19,7 +20,7 @@ export default function SiteFooter() {
             <li><Link className="hover:text-white" to="/about">About</Link></li>
             <li><Link className="hover:text-white" to="/projects">Case studies</Link></li>
             <li><Link className="hover:text-white" to="/tools">Tools</Link></li>
-            <li><Link className="hover:text-white" to="/blog">Blog</Link></li>
+            <li><Link className="hover:text-white" to={BLOG_URL}>Blog</Link></li>
           </ul>
         </nav>
         <nav aria-label="Case studies">
@@ -34,7 +35,7 @@ export default function SiteFooter() {
           <p className="text-white/40 text-xs uppercase tracking-widest mb-3">Notes</p>
           <ul className="space-y-2">
             {posts.map((p) => (
-              <li key={p.slug}><Link className="hover:text-white" to={`/blog/${p.slug}`}>{p.title}</Link></li>
+              <li key={p.slug}><Link className="hover:text-white" to={blogPostUrl(p.slug)}>{p.title}</Link></li>
             ))}
           </ul>
         </nav>

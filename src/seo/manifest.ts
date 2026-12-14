@@ -5,10 +5,9 @@
 // sitemap and verified, with no other file to remember.
 import { projects } from '../data/projects'
 import { works } from '../data/site'
-import { posts } from '../data/posts'
 import { tools } from '../data/tools'
 
-export type RouteKind = 'home' | 'page' | 'project' | 'blog-index' | 'blog-post'
+export type RouteKind = 'home' | 'page' | 'project'
 
 export interface SeoRoute {
   path: string
@@ -30,8 +29,6 @@ export const seoRoutes: SeoRoute[] = [
   ...tools.map((t) => ({ path: `/tools/${t.id}`, kind: 'page' as const, lastmod: t.dateModified })),
   { path: '/projects', kind: 'page', sources: ['src/pages/Projects.tsx', 'src/data/site.ts'] },
   ...works.filter((w) => w.id !== 'tools').map((w) => ({ path: `/projects/${w.id}`, kind: 'project' as const, lastmod: projects.find((p) => p.id === w.id)?.dateModified ?? '2026-12-02' })),
-  { path: '/blog', kind: 'blog-index', lastmod: [...posts.map((p) => p.dateModified)].sort().pop() },
-  ...posts.map((p) => ({ path: `/blog/${p.slug}`, kind: 'blog-post' as const, lastmod: p.dateModified })),
 ]
 
 /** Routes that exist in the SPA but must never be indexed. nginx serves the app shell for these with noindex. */
