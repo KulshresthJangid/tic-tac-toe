@@ -46,7 +46,7 @@ export default function V3Profile() {
                 Right now
               </p>
               <p className="mt-3 text-lg font-medium">{SITE.role} at {SITE.employer}</p>
-              <p className="text-sm text-black/55">{SITE.location} · building Kaizex and Vault SSO on the side</p>
+              <p className="text-sm text-black/55">India · building Kaizex and Vault SSO on the side</p>
             </div>
             <dl className="grid grid-cols-3 gap-3 text-center">
               {[
