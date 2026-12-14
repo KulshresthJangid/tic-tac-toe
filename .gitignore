@@ -26,3 +26,6 @@ dist-ssr
 # SEO data pulled from Search Console, and generated reports
 /data/
 /reports/
+
+# Generated from the blog API by scripts/fetch-posts.mjs
+src/data/posts.generated.json
